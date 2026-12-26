@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" role="img" aria-label="Portrait night studio room arranged for mobile with lamp, monitor, Wijayakusuma flower, notebook, phone, envelope, and compact server rack">
+  <defs>
+    <radialGradient id="mWallGlow" cx="50%" cy="62%" r="64%">
+      <stop offset="0%" stop-color="#221912"/>
+      <stop offset="36%" stop-color="#141115"/>
+      <stop offset="68%" stop-color="#0b0b0d"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+
+    <radialGradient id="mLampCone" cx="35%" cy="22%" r="68%">
+      <stop offset="0%" stop-color="#ffd59d" stop-opacity="0.42"/>
+      <stop offset="34%" stop-color="#e39d52" stop-opacity="0.20"/>
+      <stop offset="68%" stop-color="#9c5c2a" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="mScreenGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#d8cff2" stop-opacity="0.24"/>
+      <stop offset="48%" stop-color="#b0a3d5" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="mDeskTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#221914"/>
+      <stop offset="45%" stop-color="#1b1514"/>
+      <stop offset="100%" stop-color="#100f14"/>
+    </linearGradient>
+
+    <linearGradient id="mMonitor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#252130"/>
+      <stop offset="100%" stop-color="#131219"/>
+    </linearGradient>
+
+    <linearGradient id="mPaper" x1="0%" y1="0%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#eadbc3"/>
+      <stop offset="100%" stop-color="#b7aa98"/>
+    </linearGradient>
+
+    <linearGradient id="mPot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#27242e"/>
+      <stop offset="100%" stop-color="#121116"/>
+    </linearGradient>
+
+    <filter id="mSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="mTiny" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <!-- Night studio wall -->
+  <rect width="390" height="844" fill="url(#mWallGlow)"/>
+
+  <!-- Subtle architectural vertical framing -->
+  <g stroke="#221e22" stroke-width="1" opacity="0.45">
+    <line x1="120" y1="310" x2="120" y2="532"/>
+    <line x1="270" y1="310" x2="270" y2="532"/>
+  </g>
+
+  <!-- Ambient glows -->
+  <ellipse cx="192" cy="462" rx="140" ry="105" fill="url(#mScreenGlow)"/>
+  <ellipse cx="330" cy="422" rx="64" ry="62" fill="#efe7f8" opacity="0.11" filter="url(#mSoft)"/>
+
+  <!-- Desk surface tailored for full uncropped portrait width -->
+  <polygon points="10,524 380,524 390,722 0,722" fill="url(#mDeskTop)"/>
+  <rect x="0" y="722" width="390" height="16" fill="#29211d"/>
+  <rect x="0" y="738" width="390" height="106" fill="#070709"/>
+
+  <!-- Lamp cone over desk -->
+  <polygon points="56,396 98,408 205,686 12,676" fill="url(#mLampCone)"/>
+  <ellipse cx="92" cy="610" rx="88" ry="52" fill="#e69e4d" opacity="0.16" filter="url(#mSoft)"/>
+
+  <!-- Warm architect lamp (upper-left of stage) -->
+  <g id="m-lamp">
+    <ellipse cx="46" cy="536" rx="22" ry="6" fill="#070606" opacity="0.8"/>
+    <ellipse cx="46" cy="532" rx="19" ry="5" fill="#28211c" stroke="#4d3d2f" stroke-width="0.9"/>
+    <path d="M46 528 L34 452 L72 396" fill="none" stroke="#2f2722" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M46 528 L34 452 L72 396" fill="none" stroke="#624e3b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M56 388 L82 378 L104 406 L58 418 Z" fill="#28211d" stroke="#5e4936" stroke-width="1"/>
+    <ellipse cx="81" cy="410" rx="18" ry="5.5" fill="#ffd290" transform="rotate(-14 81 410)"/>
+    <ellipse cx="81" cy="414" rx="26" ry="11" fill="#ffbe6b" opacity="0.34" filter="url(#mTiny)"/>
+  </g>
+
+  <!-- OBJECT 1: MAIN SCREEN (Centered, uncropped) -->
+  <g id="m-screen">
+    <ellipse cx="192" cy="529" rx="40" ry="7" fill="#08070a" opacity="0.8"/>
+    <rect x="184" y="502" width="16" height="26" rx="2" fill="#17161c"/>
+    <rect x="108" y="400" width="168" height="108" rx="8" fill="#121116" stroke="#3e394b" stroke-width="1.6"/>
+    <rect x="115" y="407" width="154" height="94" rx="4" fill="url(#mMonitor)"/>
+    <rect x="125" y="416" width="42" height="4" rx="1.5" fill="#b0a3d5" opacity="0.9"/>
+    <rect x="125" y="428" width="84" height="48" rx="3" fill="#272434" stroke="#534a6b" stroke-width="0.9"/>
+    <rect x="131" y="434" width="72" height="24" rx="2" fill="#e8e3f5" opacity="0.16"/>
+    <rect x="131" y="464" width="44" height="4" rx="1.5" fill="#eeede9" opacity="0.84"/>
+    <rect x="215" y="428" width="44" height="22" rx="3" fill="#23212c"/>
+    <rect x="215" y="454" width="44" height="22" rx="3" fill="#23212c"/>
+    <rect x="125" y="484" width="134" height="10" rx="2" fill="#1e1c26"/>
+    <circle cx="133" cy="489" r="2.2" fill="#b0a3d5"/>
+  </g>
+
+  <!-- OBJECT 3: WIJAYAKUSUMA FLOWER (Upper-right, uncropped) -->
+  <g id="m-flower">
+    <ellipse cx="330" cy="528" rx="26" ry="6.5" fill="#070709" opacity="0.82"/>
+    <path d="M326 484 C312 464 302 448 292 426 C304 434 314 442 326 484 Z" fill="#1f2f26" stroke="#31483b" stroke-width="0.9"/>
+    <path d="M332 484 C346 462 360 448 368 424 C356 436 344 452 332 484 Z" fill="#1d2b23" stroke="#304539" stroke-width="0.9"/>
+    <path d="M328 486 C322 458 318 430 326 398 C332 422 334 452 334 484 Z" fill="#24372c" stroke="#375343" stroke-width="0.9"/>
+    <g transform="translate(330 416)">
+      <g fill="#cfc5e6" opacity="0.84">
+        <path d="M0 0 C-8 -10 -14 -24 -12 -36 C-4 -24 2 -12 0 0 Z"/>
+        <path d="M0 0 C8 -10 14 -24 12 -36 C4 -24 -2 -12 0 0 Z"/>
+        <path d="M0 0 C14 -8 28 -14 38 -8 C26 -1 12 2 0 0 Z"/>
+        <path d="M0 0 C-14 -8 -28 -14 -38 -8 C-26 -1 -12 2 0 0 Z"/>
+        <path d="M0 0 C-14 6 -28 14 -32 24 C-18 16 -8 8 0 0 Z"/>
+        <path d="M0 0 C14 6 28 14 32 24 C18 16 8 8 0 0 Z"/>
+      </g>
+      <g fill="#f3eee6">
+        <path d="M0 0 C-6 -8 -10 -18 0 -30 C8 -18 6 -8 0 0 Z"/>
+        <path d="M0 0 C8 -8 18 -16 26 -12 C18 -3 8 1 0 0 Z"/>
+        <path d="M0 0 C-8 -8 -18 -16 -26 -12 C-18 -3 -8 1 0 0 Z"/>
+        <path d="M0 0 C8 5 18 12 22 20 C12 15 4 8 0 0 Z"/>
+        <path d="M0 0 C-8 5 -18 12 -22 20 C-12 15 -4 8 0 0 Z"/>
+      </g>
+      <circle cx="0" cy="-1" r="4.5" fill="#fae2b4"/>
+    </g>
+    <path d="M308 484 L352 484 L346 526 Q330 532 314 526 Z" fill="url(#mPot)" stroke="#3a3542" stroke-width="1"/>
+    <ellipse cx="330" cy="484" rx="22" ry="4.5" fill="#2c2832"/>
+  </g>
+
+  <!-- OBJECT 2: OPEN NOTEBOOK (Lower-left) -->
+  <g id="m-notebook" transform="rotate(-7 84 624)">
+    <rect x="28" y="586" width="112" height="68" rx="3" fill="#231c18" stroke="#473a32" stroke-width="0.9"/>
+    <polygon points="33,590 83,592 83,650 33,648" fill="url(#mPaper)"/>
+    <polygon points="85,592 135,590 135,648 85,650" fill="url(#mPaper)"/>
+    <line x1="84" y1="590" x2="84" y2="651" stroke="#5b5046" stroke-width="1.4"/>
+    <g stroke="#7d7265" stroke-width="0.9" opacity="0.48">
+      <line x1="42" y1="604" x2="76" y2="605"/>
+      <line x1="42" y1="614" x2="72" y2="615"/>
+      <line x1="42" y1="624" x2="77" y2="625"/>
+      <line x1="92" y1="604" x2="124" y2="603"/>
+      <line x1="92" y1="614" x2="120" y2="613"/>
+    </g>
+    <path d="M82 650 L86 650 L88 666 L84 662 L80 666 Z" fill="#b0a3d5"/>
+  </g>
+
+  <!-- OBJECT 5: PHONE & ENVELOPE (Center-front) -->
+  <g id="m-contact">
+    <g transform="rotate(6 218 632)">
+      <rect x="190" y="608" width="58" height="42" rx="2" fill="#dfd5c8" stroke="#c8bdb0" stroke-width="0.8"/>
+      <path d="M190 608 L219 632 L248 608" fill="none" stroke="#9e9386" stroke-width="1.1"/>
+      <circle cx="219" cy="632" r="3.5" fill="#b0a3d5"/>
+    </g>
+    <g transform="rotate(-10 176 626)">
+      <rect x="158" y="590" width="36" height="70" rx="6" fill="#18171e" stroke="#464054" stroke-width="1.2"/>
+      <rect x="162" y="597" width="28" height="54" rx="3" fill="#101016"/>
+      <rect x="166" y="606" width="20" height="12" rx="2" fill="#252232"/>
+      <circle cx="171" cy="612" r="2" fill="#b0a3d5"/>
+    </g>
+  </g>
+
+  <!-- OBJECT 4: COMPACT SERVER RACK (Lower-right) -->
+  <g id="m-rack">
+    <rect x="278" y="562" width="90" height="132" rx="4" fill="#17171d" stroke="#33313d" stroke-width="1.2"/>
+    <rect x="285" y="570" width="76" height="116" rx="2" fill="#09090d"/>
+    <rect x="289" y="575" width="68" height="22" rx="1.5" fill="#16161c" stroke="#2b2935" stroke-width="0.8"/>
+    <circle cx="344" cy="586" r="2.2" fill="#b0a3d5"/>
+    <circle cx="351" cy="586" r="1.8" fill="#e6a65d"/>
+    <rect x="289" y="603" width="68" height="22" rx="1.5" fill="#15151b" stroke="#2b2935" stroke-width="0.8"/>
+    <circle cx="344" cy="614" r="2.2" fill="#b0a3d5" opacity="0.8"/>
+    <rect x="289" y="631" width="68" height="22" rx="1.5" fill="#15151b" stroke="#2b2935" stroke-width="0.8"/>
+    <circle cx="344" cy="642" r="2.2" fill="#e6a65d" opacity="0.8"/>
+    <rect x="289" y="659" width="68" height="20" rx="1.5" fill="#131318"/>
+  </g>
+</svg>

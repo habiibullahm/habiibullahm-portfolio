@@ -15,6 +15,13 @@ export async function getProjects() {
   return (await getCollection("projects", ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 }
 
+/** Lead case studies shown on the night studio Main Screen panel and /plain. */
+export async function getLeadCaseStudies() {
+  return (await getProjects())
+    .filter((entry) => entry.data.featuredCaseStudy && entry.data.caseStudy)
+    .sort((a, b) => (a.data.featuredRank ?? a.data.order) - (b.data.featuredRank ?? b.data.order));
+}
+
 /**
  * Collection identity mark, in priority order: `mark` (an existing app icon or a tight crop of the real logo),
  * the project's real logo (`image`), then a plain monogram of its title. Never a generated or invented logo.

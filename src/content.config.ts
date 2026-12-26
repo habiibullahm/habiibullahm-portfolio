@@ -91,6 +91,24 @@ const projects = defineCollection({
     evaluation: z.string().optional(),
     /** Screenshots, videos, or live interactive embeds on the detail page. */
     previews: z.array(previewItem).optional(),
+    /** Marks a project for the Main Screen lead case study panel. */
+    featuredCaseStudy: z.boolean().default(false),
+    featuredRank: z.number().int().positive().optional(),
+    caseStudy: z
+      .object({
+        problem: z.string(),
+        audience: z.string(),
+        role: z.string(),
+        decisions: z.array(z.string()).min(1),
+        hardProblem: z.string(),
+        solution: z.string(),
+        result: z.string(),
+        featuredImage: rootRelativePath,
+        featuredImageWidth: z.number().int().positive(),
+        featuredImageHeight: z.number().int().positive(),
+        featuredImageAlt: z.string(),
+      })
+      .optional(),
     draft: z.boolean().default(false),
     links: z
       .object({

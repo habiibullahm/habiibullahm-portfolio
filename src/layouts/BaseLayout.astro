@@ -36,46 +36,47 @@ const socialImage = new URL("/images/projects/task-management.png", Astro.site ?
 ---
 
 <!doctype html>
-<html lang="id" data-lang="id">
+<html lang="en" data-lang="en">
   <head>
     <script is:inline>
       (function () {
-        var lang = "id";
+        document.documentElement.classList.add("has-js");
+        var lang = "en";
         try {
-          if (localStorage.getItem("lang") === "en") lang = "en";
+          if (localStorage.getItem("lang") === "id") lang = "id";
         } catch (e) {}
         document.documentElement.lang = lang;
         document.documentElement.dataset.lang = lang;
         document.addEventListener("DOMContentLoaded", function () {
           var title = document.querySelector("title");
           if (title && title.dataset.id && title.dataset.en) {
-            title.textContent = lang === "en" ? title.dataset.en : title.dataset.id;
+            title.textContent = lang === "id" ? title.dataset.id : title.dataset.en;
           }
           var desc = document.querySelector('meta[name="description"]');
           if (desc && desc.dataset.id && desc.dataset.en) {
-            desc.setAttribute("content", lang === "en" ? desc.dataset.en : desc.dataset.id);
+            desc.setAttribute("content", lang === "id" ? desc.dataset.id : desc.dataset.en);
           }
         });
       })();
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={shownDescriptionId} data-id={shownDescriptionId} data-en={descriptionEn} />
+    <meta name="description" content={descriptionEn} data-id={shownDescriptionId} data-en={descriptionEn} />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#080808" />
     <link rel="canonical" href={canonical} />
-    <meta property="og:title" content={shownTitleId} />
-    <meta property="og:description" content={shownDescriptionId} />
+    <meta property="og:title" content={titleEn} />
+    <meta property="og:description" content={descriptionEn} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={shownTitleId} />
-    <meta name="twitter:description" content={shownDescriptionId} />
+    <meta name="twitter:title" content={titleEn} />
+    <meta name="twitter:description" content={descriptionEn} />
     <meta name="twitter:image" content={socialImage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title data-id={shownTitleId} data-en={titleEn}>{shownTitleId}</title>
+    <title data-id={shownTitleId} data-en={titleEn}>{titleEn}</title>
     <ClientRouter />
     <script is:inline>
       (function () {

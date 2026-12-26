@@ -60,6 +60,9 @@ export function scrollToHash(): boolean {
   el.scrollIntoView({ behavior: "auto", block: "start" });
   document.documentElement.classList.add("hash-ready");
   document.documentElement.classList.remove("await-hash");
+  if (document.querySelector("[data-studio-stage]")) {
+    document.dispatchEvent(new CustomEvent("studio:sync-scroll"));
+  }
   return true;
 }
 

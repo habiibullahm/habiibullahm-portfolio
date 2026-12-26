@@ -86,6 +86,11 @@ const previewListClass =
 
 const pageTitle = `${data.title} · ${site.name}`;
 const backHref = "/#projects";
+const caseStudy = data.caseStudy;
+const caseStudyFeaturedImage = caseStudy ? safeSitePath(caseStudy.featuredImage) : null;
+const galleryPreviews = caseStudyFeaturedImage
+  ? imagePreviews.filter((item) => item.src !== caseStudyFeaturedImage)
+  : imagePreviews;
 ---
 
 <BaseLayout title={pageTitle} description={data.outcome}>
@@ -101,7 +106,7 @@ const backHref = "/#projects";
 
   <main id="main" class="project-detail mx-auto max-w-6xl px-5 py-12 md:px-12 md:py-20">
     <p class="text-sm text-muted"><T en={sectionLabel} /></p>
-    {data.showcase?.caption && <p class="mt-3 text-sm text-accent"><T en={data.showcase.caption} /></p>}
+    {data.showcase?.caption && <p class="mt-3 font-mono text-xs uppercase tracking-wider text-accent"><T en={data.showcase.caption} /></p>}
     <div class="mt-5 flex flex-col gap-8 md:flex-row md:items-start md:gap-12">
       {
         imageSrc && (
@@ -120,9 +125,9 @@ const backHref = "/#projects";
       }
       <div class="min-w-0 flex-1">
         <h1 class="text-3xl leading-tight sm:text-4xl md:text-5xl">{data.title}</h1>
-        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{data.outcome}</p>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted"><T en={data.outcome} /></p>
         <dl class="mt-8 grid max-w-2xl gap-4 border-y border-line py-5 sm:grid-cols-2">
-          <div><dt class="font-mono text-[10px] tracking-widest text-muted"><T en="TYPE" /></dt><dd class="mt-1 text-sm text-ink">{data.client} · {data.domain}</dd></div>
+          <div><dt class="font-mono text-[10px] tracking-widest text-muted"><T en="TYPE" /></dt><dd class="mt-1 text-sm text-ink"><T en={data.client} /> · <T en={data.domain} /></dd></div>
           <div><dt class="font-mono text-[10px] tracking-widest text-muted"><T en="STACK / CAPABILITIES" /></dt><dd class="mt-2"><ul class="flex flex-wrap gap-2">{data.stack.map((item) => <li class="rounded-md border border-line px-2.5 py-1 text-xs text-ink">{item}</li>)}</ul></dd></div>
         </dl>
         <div class="mt-6 flex flex-wrap gap-5 font-display text-sm">
@@ -154,49 +159,101 @@ const backHref = "/#projects";
       </div>
     </div>
 
-    <div class="mt-16 grid gap-12 border-t border-line pt-12 md:grid-cols-[13rem_1fr] md:gap-16">
-      <p class="font-mono text-[11px] tracking-widest text-accent"><T en="PROJECT NOTES" /></p>
-      <div class="max-w-3xl space-y-10">
-        <section>
-          <h2 class="font-display text-2xl"><T en="Why it exists" /></h2>
-          <p class="mt-3 leading-relaxed text-muted">{data.why}</p>
-        </section>
-        <section>
-          <h2 class="font-display text-2xl"><T en="What it does" /></h2>
-          <p class="mt-3 leading-relaxed text-muted">{data.what}</p>
-        </section>
-        <section>
-          <h2 class="font-display text-2xl"><T en="How it works" /></h2>
-          <p class="mt-3 leading-relaxed text-muted">{data.how}</p>
+    {caseStudy && caseStudyFeaturedImage && (
+      <section class="mt-12">
+        <button
+          type="button"
+          class="group block w-full cursor-zoom-in border-0 bg-transparent p-0 text-left"
+          data-preview-open
+          data-preview-src={caseStudyFeaturedImage}
+          data-preview-alt={caseStudy.featuredImageAlt}
+          aria-label={`Enlarge screenshot: ${caseStudy.featuredImageAlt}`}
+        >
+          <img
+            src={caseStudyFeaturedImage}
+            alt={caseStudy.featuredImageAlt}
+            width={caseStudy.featuredImageWidth}
+            height={caseStudy.featuredImageHeight}
+            fetchpriority="high"
+            decoding="async"
+            class="h-auto w-full rounded-md border border-line transition group-hover:opacity-95"
+          />
+        </button>
+      </section>
+    )}
+
+    {caseStudy ? (
+      <div class="mt-14 grid gap-12 border-t border-line pt-12 md:grid-cols-[13rem_1fr] md:gap-16">
+        <p class="font-mono text-[11px] tracking-widest text-accent"><T en="CASE STUDY" /></p>
+        <div class="max-w-3xl space-y-10">
+          <section>
+            <h2 class="font-display text-2xl"><T en="Problem and who had it" /></h2>
+            <p class="mt-3 leading-relaxed text-muted"><T en={caseStudy.problem} /></p>
+            <p class="mt-3 leading-relaxed text-ink/90"><T en={caseStudy.audience} /></p>
+          </section>
+          <section>
+            <h2 class="font-display text-2xl"><T en="Role and key decisions" /></h2>
+            <p class="mt-3 leading-relaxed text-muted"><T en={caseStudy.role} /></p>
+            <ul class="mt-4 list-disc space-y-3 pl-5 leading-relaxed text-muted marker:text-accent">
+              {caseStudy.decisions.map((decision) => <li class="pl-1"><T en={decision} /></li>)}
+            </ul>
+          </section>
+          <section>
+            <h2 class="font-display text-2xl"><T en="Hard problem and solution" /></h2>
+            <p class="mt-3 leading-relaxed text-muted"><T en={caseStudy.hardProblem} /></p>
+            <p class="mt-3 border-l-2 border-accent pl-4 leading-relaxed text-ink/90"><T en={caseStudy.solution} /></p>
+          </section>
+          <section>
+            <h2 class="font-display text-2xl"><T en="Result" /></h2>
+            <p class="mt-3 leading-relaxed text-muted"><T en={caseStudy.result} /></p>
+          </section>
+        </div>
+      </div>
+    ) : (
+      <div class="mt-16 grid gap-12 border-t border-line pt-12 md:grid-cols-[13rem_1fr] md:gap-16">
+        <p class="font-mono text-[11px] tracking-widest text-accent"><T en="PROJECT NOTES" /></p>
+        <div class="max-w-3xl space-y-10">
+          <section>
+            <h2 class="font-display text-2xl"><T en="Why it exists" /></h2>
+            <p class="mt-3 leading-relaxed text-muted">{data.why}</p>
+          </section>
+          <section>
+            <h2 class="font-display text-2xl"><T en="What it does" /></h2>
+            <p class="mt-3 leading-relaxed text-muted">{data.what}</p>
+          </section>
+          <section>
+            <h2 class="font-display text-2xl"><T en="How it works" /></h2>
+            <p class="mt-3 leading-relaxed text-muted">{data.how}</p>
+            {
+              data.flow && data.flow.length > 0 && (
+                <ol class="mt-4 list-decimal space-y-3 pl-5 leading-relaxed text-muted marker:text-accent">
+                  {data.flow.map((step) => <li class="pl-1">{step}</li>)}
+                </ol>
+              )
+            }
+          </section>
           {
-            data.flow && data.flow.length > 0 && (
-              <ol class="mt-4 list-decimal space-y-3 pl-5 leading-relaxed text-muted marker:text-accent">
-                {data.flow.map((step) => <li class="pl-1">{step}</li>)}
-              </ol>
+            data.decision && (
+              <section>
+                <h2 class="font-display text-2xl"><T en="A key decision" /></h2>
+                <p class="mt-3 border-l-2 border-accent pl-4 leading-relaxed text-muted">{data.decision}</p>
+              </section>
             )
           }
-        </section>
-        {
-          data.decision && (
-            <section>
-              <h2 class="font-display text-2xl"><T en="A key decision" /></h2>
-              <p class="mt-3 border-l-2 border-accent pl-4 leading-relaxed text-muted">{data.decision}</p>
-            </section>
-          )
-        }
-        {
-          data.evaluation && (
-            <section>
-              <h2 class="font-display text-2xl"><T en="How well it works" /></h2>
-              <p class="mt-3 leading-relaxed text-muted">{data.evaluation}</p>
-            </section>
-          )
-        }
+          {
+            data.evaluation && (
+              <section>
+                <h2 class="font-display text-2xl"><T en="How well it works" /></h2>
+                <p class="mt-3 leading-relaxed text-muted">{data.evaluation}</p>
+              </section>
+            )
+          }
+        </div>
       </div>
-    </div>
+    )}
 
     {
-      previews.length > 0 && (
+      (otherPreviews.length > 0 || galleryPreviews.length > 0) && (
         <section class="mt-16 border-t border-line pt-12">
           <p class="font-mono text-[11px] tracking-widest text-accent"><T en="LIVE PRODUCT PREVIEW" /></p>
           <h2 class="mt-2 font-display text-xl">
@@ -224,7 +281,7 @@ const backHref = "/#projects";
                     </div>
                   </div>
                   <p class="mt-3 text-sm text-muted">
-                    Interactive live UI — use the demo inside the frame, or open{" "}
+                    Interactive live UI: use the demo inside the frame, or open{" "}
                     {live ? (
                       <a
                         href={live}
@@ -262,7 +319,7 @@ const backHref = "/#projects";
                 </li>
               ) : null,
             )}
-            {imagePreviews.map((item) => (
+            {galleryPreviews.map((item) => (
               <li>
                 <button
                   type="button"

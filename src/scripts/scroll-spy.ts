@@ -92,8 +92,8 @@ function teardown(): void {
 export function initScrollSpy(): void {
   teardown();
 
-  // Homepage-only: detail pages have no section anchors.
-  if (!document.getElementById("home")) return;
+  // Homepage-only scrolling view: studio stage manages its own panel state.
+  if (!document.getElementById("home") || document.querySelector("[data-studio-stage]")) return;
 
   abort = new AbortController();
   const { signal } = abort;

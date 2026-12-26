@@ -1,0 +1,715 @@
+---
+import AboutPortrait from "../AboutPortrait.astro";
+import T from "../T.astro";
+import { getLeadCaseStudies, getProjects } from "../../data/projects";
+import { getLabEntries, labHomeLimit } from "../../data/lab";
+import {
+  contributions,
+  education,
+  experience,
+  nibieProducts,
+  safeExternalUrl,
+  safeSitePath,
+  site,
+} from "../../data/site";
+
+const allProjects = await getProjects();
+const leadCases = await getLeadCaseStudies();
+const labEntries = await getLabEntries();
+const topLab = labEntries.slice(0, labHomeLimit);
+
+const emailHref = safeExternalUrl(`mailto:${site.email}`);
+const linkedinHref = safeExternalUrl(site.socials.linkedin);
+const githubHref = safeExternalUrl(site.socials.github);
+---
+
+<div class="studio-chapters" data-studio-chapters>
+  <!-- 1. MAIN SCREEN -> 3 LEAD CASE STUDIES -->
+  <section id="projects" class="studio-chapter" data-studio-chapter="work" aria-labelledby="chapter-work-title">
+    <span id="ai-projects" class="chapter-anchor" aria-hidden="true"></span>
+    <span id="engineering-projects" class="chapter-anchor" aria-hidden="true"></span>
+    <span id="focus" class="chapter-anchor" aria-hidden="true"></span>
+
+    <div class="studio-panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker"><T en="MAIN SCREEN · CASE STUDIES" /></p>
+          <h2 id="chapter-work-title" class="panel-title"><T en="Selected work" /></h2>
+        </div>
+        <a href="#home" class="panel-nav-link" data-studio-reset><T en="Top" /><span aria-hidden="true">↑</span></a>
+      </div>
+
+      <div class="panel-body">
+        <p class="panel-intro">
+          <T en="Three case studies showing architecture decisions, trade-offs, and verified checks." />
+        </p>
+
+        <div class="case-list">
+          {leadCases.map((project, index) => {
+            const cs = project.data.caseStudy!;
+            const img = safeSitePath(cs.featuredImage);
+            const live = project.data.links?.live ? safeExternalUrl(project.data.links.live) : null;
+            return (
+              <article class="case-item">
+                {img && (
+                  <a href={`/projects/${project.id}`} class="case-media">
+                    <img
+                      src={img}
+                      alt={cs.featuredImageAlt}
+                      width={cs.featuredImageWidth}
+                      height={cs.featuredImageHeight}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                )}
+                <div class="case-meta">
+                  <span class="panel-tag">0{index + 1} · <T en={project.data.type} /></span>
+                  {project.data.showcase?.caption && (
+                    <span class="panel-tag accent"><T en={project.data.showcase.caption} /></span>
+                  )}
+                </div>
+                <h3 class="case-title">
+                  <a href={`/projects/${project.id}`}>{project.data.title}</a>
+                </h3>
+                <p class="case-summary"><T en={project.data.summary ?? project.data.outcome} /></p>
+                <p class="case-result"><T en={cs.result} /></p>
+                <div class="panel-links">
+                  <a href={`/projects/${project.id}`} class="panel-link primary">
+                    <T en="Read case study" />
+                  </a>
+                  {live && (
+                    <a href={live} target="_blank" rel="noopener noreferrer" class="panel-link">
+                      <T en="Live demo" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div class="panel-foot">
+          <a href="/projects" class="panel-action-btn">
+            <T en="View all projects" /> ({allProjects.length})
+          </a>
+          <a href="#about" class="panel-link" data-studio-trigger="about">
+            <T en="Next" />: <T en="About" /> ↓
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. NOTEBOOK -> ABOUT, EXPERIENCE, OSS, REVERSIBLE PORTRAIT -->
+  <section id="about" class="studio-chapter" data-studio-chapter="about" aria-labelledby="chapter-about-title">
+    <div class="studio-panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker"><T en="NOTEBOOK · ABOUT & EXPERIENCE" /></p>
+          <h2 id="chapter-about-title" class="panel-title"><T en="About Muhammad" /></h2>
+        </div>
+        <a href="#home" class="panel-nav-link" data-studio-reset><T en="Top" /><span aria-hidden="true">↑</span></a>
+      </div>
+
+      <div class="panel-body">
+        <div class="about-top">
+          <AboutPortrait />
+          <div class="about-copy">
+            {site.about.paragraphs.map((paragraph) => <p><T en={paragraph} /></p>)}
+          </div>
+        </div>
+
+        <div id="experience" class="panel-block">
+          <p class="panel-kicker"><T en="EXPERIENCE" /></p>
+          {experience.map((item) => (
+            <div class="exp-item">
+              <div class="exp-head">
+                <h3><T en={item.role} /></h3>
+                <span class="panel-tag"><T en={item.years} /></span>
+              </div>
+              <p class="exp-company">{item.company}</p>
+              <p class="exp-copy"><T en={item.win} /></p>
+              <p class="panel-stack">{item.stack.join(" · ")}</p>
+            </div>
+          ))}
+        </div>
+
+        <div id="contributions" class="panel-block">
+          <p class="panel-kicker"><T en="OPEN SOURCE" /></p>
+          {contributions.map((item) => {
+            const prHref = safeExternalUrl(item.href);
+            const repoHref = safeExternalUrl(item.repo);
+            return (
+              <div class="exp-item">
+                <p class="exp-company">{item.org}</p>
+                <h3>{item.title}</h3>
+                <p class="exp-copy"><T en={item.outcome} /></p>
+                <div class="panel-links">
+                  {prHref && <a href={prHref} target="_blank" rel="noopener noreferrer" class="panel-link primary"><T en="Merged PR" /></a>}
+                  {repoHref && <a href={repoHref} target="_blank" rel="noopener noreferrer" class="panel-link"><T en="Repository" /></a>}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div class="panel-block">
+          <p class="panel-kicker"><T en="EDUCATION" /></p>
+          {education.map((item) => (
+            <p class="exp-copy">
+              <strong><T en={item.title} /></strong><br />
+              <T en={item.org} />
+            </p>
+          ))}
+        </div>
+
+        <div class="panel-foot">
+          <a href={site.cvUrl} download="Muhammad_Habiibullah_CV.pdf" class="panel-action-btn">
+            <T en="Download CV" />
+          </a>
+          <a href="/resume" class="panel-link"><T en="View HTML resume" /></a>
+          <a href="#nibie" class="panel-link" data-studio-trigger="nibie">
+            <T en="Next" />: Nibie ↓
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WIJAYAKUSUMA FLOWER -> NIBIE SIDE PRODUCTS -->
+  <section id="nibie" class="studio-chapter" data-studio-chapter="nibie" aria-labelledby="chapter-nibie-title">
+    <div class="studio-panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker"><T en="WIJAYAKUSUMA · SIDE PRODUCTS" /></p>
+          <h2 id="chapter-nibie-title" class="panel-title"><T en="Nibie products" /></h2>
+        </div>
+        <a href="#home" class="panel-nav-link" data-studio-reset><T en="Top" /><span aria-hidden="true">↑</span></a>
+      </div>
+
+      <div class="panel-body">
+        <p class="panel-intro">
+          <T en="Independent products I built and run on the side alongside my full-time engineering role." />
+        </p>
+
+        <div class="nibie-list">
+          {nibieProducts.map((product) => {
+            const live = product.liveHref ? safeExternalUrl(product.liveHref) : null;
+            const repo = product.repoHref ? safeExternalUrl(product.repoHref) : null;
+            return (
+              <article class="case-item">
+                {"image" in product && product.image && (
+                  <a href={product.caseStudyHref} class="case-media">
+                    <img
+                      src={product.image}
+                      alt={product.imageAlt}
+                      width={product.imageWidth}
+                      height={product.imageHeight}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                )}
+                <p class="panel-tag"><T en={product.type} /></p>
+                <h3 class="case-title">
+                  <a href={product.caseStudyHref}>{product.name}</a>
+                </h3>
+                <p class="case-summary"><T en={product.summary} /></p>
+                <p class="panel-stack">{product.stack.join(" · ")}</p>
+                <div class="panel-links">
+                  <a href={product.caseStudyHref} class="panel-link primary"><T en="Read details" /></a>
+                  {live && (
+                    <a href={live} target="_blank" rel="noopener noreferrer" class="panel-link">
+                      <T en="Live demo" />
+                    </a>
+                  )}
+                  {repo && (
+                    <a href={repo} target="_blank" rel="noopener noreferrer" class="panel-link">
+                      <T en="Code" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div class="panel-foot">
+          <a href="#lab" class="panel-link primary" data-studio-trigger="lab">
+            <T en="Next" />: Lab ↓
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SERVER RACK -> LAB & INFRASTRUCTURE NOTES -->
+  <section id="lab" class="studio-chapter" data-studio-chapter="lab" aria-labelledby="chapter-lab-title">
+    <div class="studio-panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker"><T en="SERVER RACK · LAB NOTES" /></p>
+          <h2 id="chapter-lab-title" class="panel-title"><T en="Infrastructure & lab" /></h2>
+        </div>
+        <a href="#home" class="panel-nav-link" data-studio-reset><T en="Top" /><span aria-hidden="true">↑</span></a>
+      </div>
+
+      <div class="panel-body">
+        <p class="panel-intro">
+          <T en="Technical notes, experiments, and architectural decisions from real self-hosted infrastructure work." />
+        </p>
+
+        <ul class="lab-list">
+          {topLab.map((entry) => {
+            const slug = entry.id.replace(/\.mdx$/, "");
+            return (
+              <li class="lab-item">
+                <div class="case-meta">
+                  <span class="panel-tag">{entry.data.date}</span>
+                  {entry.data.tags.slice(0, 2).map((tag) => (
+                    <span class="panel-tag"><T en={tag} /></span>
+                  ))}
+                </div>
+                <h3 class="case-title">
+                  <a href={`/lab/${slug}`}><T en={entry.data.title} /></a>
+                </h3>
+                <p class="case-summary"><T en={entry.data.summary} /></p>
+                <a href={`/lab/${slug}`} class="panel-link primary">
+                  <T en="Read learning detail" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div class="panel-foot">
+          <a href="/lab" class="panel-action-btn">
+            <T en="View all lab notes" /> ({labEntries.length})
+          </a>
+          <a href="#contact" class="panel-link" data-studio-trigger="contact">
+            <T en="Next" />: <T en="Contact" /> ↓
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PHONE / ENVELOPE -> CONTACT + SECONDARY CLIENT LINK -->
+  <section id="contact" class="studio-chapter is-last" data-studio-chapter="contact" aria-labelledby="chapter-contact-title">
+    <div class="studio-panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker"><T en="PHONE & ENVELOPE · CONTACT" /></p>
+          <h2 id="chapter-contact-title" class="panel-title"><T en="Get in touch" /></h2>
+        </div>
+        <a href="#home" class="panel-nav-link" data-studio-reset><T en="Top" /><span aria-hidden="true">↑</span></a>
+      </div>
+
+      <div class="panel-body">
+        <p class="panel-intro"><T en={site.contactBlurb} /></p>
+
+        <div class="contact-actions">
+          {emailHref && (
+            <a href={emailHref} class="motion-cta primary">
+              <T en="Email me" />
+            </a>
+          )}
+          <a href={site.cvUrl} download="Muhammad_Habiibullah_CV.pdf" class="motion-cta">
+            <T en="Download CV" />
+          </a>
+        </div>
+
+        <ul class="contact-list">
+          <li>
+            <span class="panel-tag"><T en="EMAIL" /></span>
+            {emailHref && <a href={emailHref} class="panel-link">{site.email}</a>}
+          </li>
+          <li>
+            <span class="panel-tag">LINKEDIN</span>
+            {linkedinHref && <a href={linkedinHref} target="_blank" rel="noopener noreferrer" class="panel-link">linkedin.com/in/muhammad-habibullah</a>}
+          </li>
+          <li>
+            <span class="panel-tag">GITHUB</span>
+            {githubHref && <a href={githubHref} target="_blank" rel="noopener noreferrer" class="panel-link">github.com/habiibullahm</a>}
+          </li>
+          <li>
+            <span class="panel-tag"><T en="RESUME" /></span>
+            <a href="/resume" class="panel-link"><T en="View HTML resume" /></a>
+          </li>
+        </ul>
+
+        <div class="panel-block">
+          <p class="panel-kicker"><T en="CLIENTS" /></p>
+          <p class="exp-copy">
+            <T en="Looking to collaborate on a small freelance or consulting project?" />
+          </p>
+          <a href={site.workWithMeUrl} class="panel-link primary mt-1">
+            <T en="Work with me" />
+          </a>
+        </div>
+
+        <div class="panel-foot">
+          <a href="#home" class="panel-action-btn" data-studio-reset>
+            <T en="Back to top" /> ↑
+          </a>
+          <a href="/plain" class="panel-link"><T en="Plain view" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .studio-chapters {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .studio-chapter {
+    position: relative;
+    scroll-margin-top: 56px;
+    padding: 32dvh 14px 36px;
+    pointer-events: none;
+  }
+
+  .studio-chapter.is-last {
+    padding-bottom: 108px;
+  }
+
+  @media (max-height: 700px) and (max-width: 1023px) {
+    .studio-chapter {
+      padding-top: 26dvh;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .studio-chapter {
+      min-height: 94dvh;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 88px 40px 104px;
+    }
+
+    .studio-chapter.is-last {
+      padding-bottom: 112px;
+    }
+  }
+
+  .chapter-anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .studio-panel {
+    pointer-events: auto;
+    width: 100%;
+    background: rgba(12, 12, 16, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(238, 237, 233, 0.16);
+    border-radius: 12px;
+    box-shadow: 0 0 32px rgba(176, 163, 213, 0.08), 0 24px 60px rgba(0, 0, 0, 0.68);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .studio-panel {
+      width: min(610px, 48vw);
+      background: rgba(14, 14, 18, 0.88);
+    }
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid rgba(238, 237, 233, 0.12);
+  }
+
+  .panel-kicker {
+    font: 11px/1.4 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .panel-title {
+    margin-top: 6px;
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
+    line-height: 1.15;
+    color: var(--color-ink);
+  }
+
+  .panel-nav-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    border: 1px solid rgba(238, 237, 233, 0.18);
+    border-radius: 4px;
+    font: 11px/1 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: border-color 180ms ease, color 180ms ease;
+  }
+
+  .panel-nav-link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  .panel-body {
+    padding: 20px 22px 26px;
+    display: grid;
+    gap: 24px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--color-muted);
+  }
+
+  .panel-intro {
+    color: var(--color-ink);
+    opacity: 0.92;
+  }
+
+  .case-list,
+  .nibie-list,
+  .lab-list {
+    display: grid;
+    gap: 26px;
+  }
+
+  .case-item,
+  .lab-item {
+    display: grid;
+    gap: 10px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(238, 237, 233, 0.12);
+  }
+
+  .case-item:first-child,
+  .lab-item:first-child {
+    padding-top: 4px;
+    border-top: 0;
+  }
+
+  .case-media {
+    display: block;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid rgba(238, 237, 233, 0.16);
+    background: #0d0d11;
+    margin-bottom: 4px;
+  }
+
+  .case-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 280ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .case-media:hover img {
+      transform: scale(1.02);
+    }
+  }
+
+  .case-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .panel-tag {
+    font: 11px/1.4 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .panel-tag.accent {
+    color: var(--color-accent);
+  }
+
+  .case-title {
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+
+  .case-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .case-title a:hover {
+    color: var(--color-accent);
+  }
+
+  .case-summary {
+    color: var(--color-muted);
+  }
+
+  .case-result {
+    border-left: 2px solid var(--color-accent);
+    padding-left: 12px;
+    font-size: 14px;
+    color: var(--color-ink);
+  }
+
+  .panel-stack {
+    font: 12px/1.5 var(--font-mono);
+    color: var(--color-muted);
+  }
+
+  .panel-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-top: 2px;
+  }
+
+  .panel-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--color-muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(181, 179, 174, 0.35);
+    transition: color 180ms ease, text-decoration-color 180ms ease;
+  }
+
+  .panel-link:hover {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-accent);
+  }
+
+  .panel-link.primary {
+    color: var(--color-accent);
+    text-decoration-color: rgba(176, 163, 213, 0.55);
+  }
+
+  .panel-link.primary:hover {
+    color: var(--color-ink);
+  }
+
+  .panel-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(238, 237, 233, 0.14);
+  }
+
+  .panel-action-btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    border-radius: 4px;
+    background: var(--color-ink);
+    color: var(--color-mist);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+
+  .panel-action-btn:hover {
+    background: var(--color-accent);
+  }
+
+  .about-top {
+    display: grid;
+    gap: 20px;
+  }
+
+  @media (min-width: 560px) {
+    .about-top {
+      grid-template-columns: 168px minmax(0, 1fr);
+      align-items: start;
+      gap: 24px;
+    }
+  }
+
+  .about-copy {
+    display: grid;
+    gap: 12px;
+    color: var(--color-muted);
+  }
+
+  .panel-block {
+    display: grid;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(238, 237, 233, 0.12);
+    scroll-margin-top: 72px;
+  }
+
+  .exp-item {
+    display: grid;
+    gap: 6px;
+  }
+
+  .exp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .exp-head h3,
+  .exp-item h3 {
+    font-size: 1.15rem;
+    color: var(--color-ink);
+  }
+
+  .exp-company {
+    font-size: 14px;
+    color: var(--color-accent);
+  }
+
+  .exp-copy {
+    color: var(--color-muted);
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .contact-list {
+    display: grid;
+    border-top: 1px solid rgba(238, 237, 233, 0.12);
+  }
+
+  .contact-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(238, 237, 233, 0.08);
+    overflow-wrap: anywhere;
+  }
+</style>

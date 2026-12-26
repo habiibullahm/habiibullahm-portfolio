@@ -1,0 +1,757 @@
+---
+import LangSwitch from "../LangSwitch.astro";
+import T from "../T.astro";
+import StudioPanels from "./StudioPanels.astro";
+import { site } from "../../data/site";
+
+const studioObjects = [
+  { id: "work", label: "Work", labelId: "Karya", hint: "Main screen", hintId: "Layar utama", href: "#projects" },
+  { id: "about", label: "About", labelId: "Tentang", hint: "Notebook", hintId: "Buku catatan", href: "#about" },
+  { id: "nibie", label: "Nibie", labelId: "Nibie", hint: "Wijayakusuma", hintId: "Wijayakusuma", href: "#nibie" },
+  { id: "lab", label: "Lab", labelId: "Lab", hint: "Server rack", hintId: "Rak server", href: "#lab" },
+  { id: "contact", label: "Contact", labelId: "Kontak", hint: "Phone & mail", hintId: "Telepon & surat", href: "#contact" },
+] as const;
+---
+
+<header id="studio-header" class="studio-header">
+  <div class="studio-header-inner">
+    <a href="#home" class="studio-brand" data-studio-reset aria-label={`${site.name} studio home`}>
+      <span class="brand-full">{site.name}</span>
+      <span class="brand-short">{site.initials}</span>
+    </a>
+
+    <div class="studio-header-actions">
+      <button
+        type="button"
+        class="scene-toggle"
+        data-studio-3d-toggle
+        aria-pressed="true"
+        aria-label="Switch to still studio image"
+        data-label-en="Switch to still studio image"
+        data-label-id="Ganti ke gambar studio diam"
+        hidden
+      >
+        <span data-toggle-3d-label><T en="3D on" /></span>
+        <span data-toggle-still-label hidden><T en="Still" /></span>
+      </button>
+      <a href="/plain" class="header-link desktop-only"><T en="Plain view" /></a>
+      <a href="/resume" class="header-link"><T en="Resume" /></a>
+      <LangSwitch />
+    </div>
+  </div>
+</header>
+
+<div class="studio-shell" data-studio-stage data-focus="idle" data-scrolled="false" data-scene-mode="still">
+  <!-- Fixed interactive 3D night studio room sitting behind scrollable chapters -->
+  <div class="room-layer">
+    <div class="room-camera" data-room-camera>
+      <picture class="room-picture">
+        <source media="(max-width: 767px)" srcset="/images/studio/night-studio-mobile.svg" width="390" height="844" />
+        <img
+          src="/images/studio/night-studio-desktop.svg"
+          alt="Dim night studio desk lit by a warm lamp with a main monitor, open notebook, Wijayakusuma flower, compact server rack, phone, and envelope"
+          width="1440"
+          height="900"
+          fetchpriority="high"
+          decoding="async"
+          class="room-image"
+        />
+      </picture>
+
+      <!-- Lazy-loaded Three.js WebGL2 canvas fades in over the Step 2 still on capable devices -->
+      <div class="room-canvas-host" data-room-canvas-host aria-hidden="true"></div>
+
+      <!-- Accessible object hotspots aligned with each studio object -->
+      <div class="hotspot-layer" data-hotspot-layer>
+        {studioObjects.map((obj) => (
+          <a
+            href={obj.href}
+            class={`room-hotspot hotspot-${obj.id}`}
+            data-studio-trigger={obj.id}
+            aria-label={`${obj.label} (${obj.hint})`}
+            data-label-en={`${obj.label} (${obj.hint})`}
+            data-label-id={`${obj.labelId} (${obj.hintId})`}
+          >
+            <span class="hotspot-ring" aria-hidden="true"></span>
+            <span class="hotspot-label" aria-hidden="true"><T en={obj.label} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Protective scrim fades gently as user scrolls into the chapter panels -->
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <!-- Natively scrollable foreground chapters -->
+  <main id="main" class="studio-flow">
+    <section id="home" class="studio-hero-section" aria-labelledby="hero-heading">
+      <div class="studio-hero" data-studio-hero>
+        <p class="hero-kicker">{site.name} · Jakarta, Indonesia</p>
+        <h1 id="hero-heading" class="hero-title">
+          <span data-lang="en">AI &amp; Full-Stack<br />Engineer<span class="text-accent">.</span></span>
+          <span data-lang="id">Insinyur AI &amp;<br />Full-Stack<span class="text-accent">.</span></span>
+        </h1>
+        <p class="hero-tagline">
+          <T en={site.tagline} />
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="hero-btn primary" data-studio-trigger="work">
+            <T en="See my work" />
+          </a>
+          <a href={site.cvUrl} download="Muhammad_Habiibullah_CV.pdf" class="hero-btn secondary">
+            <T en="Download CV" />
+          </a>
+        </div>
+        <div class="hero-sublinks">
+          <a href="/plain" class="sub-link"><T en="Plain view" /></a>
+          <span aria-hidden="true" class="sub-sep">·</span>
+          <a href="/resume" class="sub-link"><T en="Resume" /></a>
+          <span aria-hidden="true" class="sub-sep scroll-cue-sep">·</span>
+          <a href="#projects" class="sub-link scroll-cue" data-studio-trigger="work">
+            <T en="Scroll to explore" /> <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <StudioPanels />
+  </main>
+
+  <!-- Fixed bottom Studio Object Dock with scroll progress hairline -->
+  <nav class="studio-dock" aria-label="Studio objects" data-label-en="Studio objects" data-label-id="Objek studio">
+    <div class="dock-shell">
+      <span class="dock-progress" data-dock-progress aria-hidden="true"></span>
+      <ul class="dock-list">
+        {studioObjects.map((obj) => (
+          <li>
+            <a
+              href={obj.href}
+              class="dock-item"
+              data-studio-trigger={obj.id}
+              data-dock-item={obj.id}
+            >
+              <span class="dock-dot" aria-hidden="true"></span>
+              <span class="dock-name"><T en={obj.label} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .studio-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 42;
+    background: rgba(8, 8, 10, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(238, 237, 233, 0.1);
+  }
+
+  .studio-header-inner {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    min-height: 56px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  @media (min-width: 640px) {
+    .studio-header-inner {
+      padding: 0 28px;
+    }
+  }
+
+  .studio-brand {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .studio-brand:hover {
+    color: var(--color-accent);
+  }
+
+  .brand-full {
+    display: none;
+  }
+
+  @media (min-width: 480px) {
+    .brand-full {
+      display: inline;
+    }
+    .brand-short {
+      display: none;
+    }
+  }
+
+  .studio-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  @media (min-width: 640px) {
+    .studio-header-actions {
+      gap: 16px;
+    }
+  }
+
+  .scene-toggle {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 10px;
+    border: 1px solid rgba(238, 237, 233, 0.22);
+    border-radius: 3px;
+    background: rgba(14, 14, 18, 0.72);
+    font: 11px/1 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    white-space: nowrap;
+    transition: border-color 180ms ease;
+  }
+
+  .scene-toggle:hover {
+    border-color: var(--color-accent);
+  }
+
+  .scene-toggle[hidden] {
+    display: none;
+  }
+
+  .header-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 8px;
+    font-size: 13px;
+    color: var(--color-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 180ms ease;
+  }
+
+  .header-link:hover {
+    color: var(--color-ink);
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  @media (min-width: 640px) {
+    .desktop-only {
+      display: inline-flex;
+    }
+  }
+
+  /* Outer scrollable shell */
+  .studio-shell {
+    position: relative;
+    min-height: 100dvh;
+    background: #080808;
+  }
+
+  /* Fixed background 3D / SVG studio room */
+  .room-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    background: #080808;
+  }
+
+  .room-camera {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .room-picture,
+  .room-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    user-select: none;
+  }
+
+  .room-canvas-host {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms ease;
+  }
+
+  .studio-shell[data-scene-mode="3d"] .room-canvas-host {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .studio-shell[data-scene-mode="3d"] .room-picture {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms ease;
+  }
+
+  .studio-shell[data-scene-mode="3d"] .room-camera {
+    transform: none !important;
+  }
+
+  @media (min-width: 768px) {
+    .room-image {
+      object-position: right center;
+    }
+
+    .studio-shell[data-scene-mode="still"][data-focus="work"] .room-camera {
+      transform: scale(1.06) translate(-2%, 2%);
+    }
+    .studio-shell[data-scene-mode="still"][data-focus="about"] .room-camera {
+      transform: scale(1.07) translate(3%, -3%);
+    }
+    .studio-shell[data-scene-mode="still"][data-focus="nibie"] .room-camera {
+      transform: scale(1.07) translate(-5%, 2%);
+    }
+    .studio-shell[data-scene-mode="still"][data-focus="lab"] .room-camera {
+      transform: scale(1.07) translate(-5%, -4%);
+    }
+    .studio-shell[data-scene-mode="still"][data-focus="contact"] .room-camera {
+      transform: scale(1.07) translate(-2%, -3%);
+    }
+  }
+
+  /* Scrim keeps first-screen text readable and softens once scrolled into chapters */
+  .hero-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    transition: opacity 360ms ease;
+    background: linear-gradient(
+      to bottom,
+      rgba(8, 8, 10, 0.92) 0%,
+      rgba(8, 8, 10, 0.82) 32%,
+      rgba(8, 8, 10, 0.08) 54%,
+      rgba(8, 8, 10, 0.35) 100%
+    );
+  }
+
+  @media (min-width: 768px) {
+    .hero-scrim {
+      background: linear-gradient(
+        to right,
+        rgba(8, 8, 10, 0.92) 0%,
+        rgba(8, 8, 10, 0.78) 25%,
+        rgba(8, 8, 10, 0.14) 41%,
+        rgba(8, 8, 10, 0) 52%
+      );
+    }
+  }
+
+  .studio-shell[data-scrolled="true"] .hero-scrim {
+    opacity: 0.25;
+  }
+
+  /* Hotspots: visible on overview, faded and inert once scrolled */
+  :global(html:not(.has-js)) .hotspot-layer {
+    display: none;
+  }
+
+  .hotspot-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 260ms ease;
+  }
+
+  .studio-shell[data-scrolled="true"] .hotspot-layer {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .studio-shell[data-scene-mode="3d"] .room-hotspot[data-projected="false"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (max-width: 767px) {
+    .studio-shell[data-scene-mode="3d"] .hotspot-label {
+      display: none;
+    }
+  }
+
+  .room-hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .hotspot-ring {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(238, 237, 233, 0.86);
+    background: rgba(14, 14, 18, 0.72);
+    box-shadow: 0 0 0 4px rgba(8, 8, 10, 0.42);
+    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .hotspot-label {
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: rgba(14, 14, 18, 0.88);
+    border: 1px solid rgba(238, 237, 233, 0.2);
+    font: 11px/1.3 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+
+  .room-hotspot:hover .hotspot-ring,
+  .room-hotspot:focus-visible .hotspot-ring,
+  .room-hotspot.is-3d-hover .hotspot-ring {
+    transform: scale(1.25);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+  }
+
+  .hotspot-work { left: 49.2%; top: 61.5%; }
+  .hotspot-nibie { left: 84.6%; top: 60.5%; }
+  .hotspot-about { left: 21.5%; top: 80.5%; }
+  .hotspot-contact { left: 52.8%; top: 81%; }
+  .hotspot-lab { left: 83.1%; top: 82%; }
+
+  @media (min-width: 768px) {
+    .hotspot-work { left: 64.9%; top: 53%; }
+    .hotspot-about { left: 47.6%; top: 77%; }
+    .hotspot-nibie { left: 87.2%; top: 55%; }
+    .hotspot-lab { left: 88.5%; top: 84%; }
+    .hotspot-contact { left: 68.4%; top: 78%; }
+  }
+
+  /* Scrollable foreground flow — empty gaps pass pointer events straight through to 3D canvas */
+  .studio-flow {
+    position: relative;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .studio-hero-section {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 64px 20px 88px;
+  }
+
+  @media (min-width: 768px) {
+    .studio-hero-section {
+      justify-content: center;
+      padding: 88px 40px 104px;
+    }
+  }
+
+  .studio-hero {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .hero-kicker {
+    font: 11px/1.4 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .hero-title {
+    margin-top: 8px;
+    font-size: clamp(2.1rem, 8vw, 4.4rem);
+    line-height: 1.03;
+    letter-spacing: -0.05em;
+    color: var(--color-ink);
+  }
+
+  .hero-tagline {
+    margin-top: 10px;
+    max-width: 420px;
+    font-size: clamp(0.92rem, 1.35vw, 1.08rem);
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .hero-actions {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (min-width: 768px) {
+    .hero-title { margin-top: 14px; }
+    .hero-tagline { margin-top: 16px; line-height: 1.6; }
+    .hero-actions { margin-top: 24px; }
+  }
+
+  .hero-btn {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .hero-btn.primary {
+    background: var(--color-ink);
+    color: var(--color-mist);
+    border: 1px solid var(--color-ink);
+  }
+
+  .hero-btn.primary:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .hero-btn.secondary {
+    background: rgba(14, 14, 18, 0.78);
+    color: var(--color-ink);
+    border: 1px solid rgba(238, 237, 233, 0.28);
+  }
+
+  .hero-btn.secondary:hover {
+    border-color: var(--color-accent);
+  }
+
+  .hero-sublinks {
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 10px;
+    font-size: 13px;
+  }
+
+  @media (min-width: 768px) {
+    .hero-sublinks {
+      margin-top: 12px;
+    }
+  }
+
+  .sub-link {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-muted);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(181, 179, 174, 0.35);
+  }
+
+  .sub-link:hover {
+    color: var(--color-accent);
+    text-decoration-color: var(--color-accent);
+  }
+
+  .scroll-cue {
+    color: var(--color-ink);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .sub-sep {
+    color: var(--color-muted);
+  }
+
+  /* Compact phones: give hero plenty of room above 3D desk lamp */
+  @media (max-height: 700px) and (max-width: 767px) {
+    .studio-hero-section {
+      padding-top: 60px;
+    }
+    .hero-title {
+      font-size: 2rem;
+    }
+    .hero-tagline {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      line-height: 1.42;
+    }
+    .hero-actions {
+      margin-top: 12px;
+    }
+    .hero-btn {
+      min-height: 44px;
+      padding: 0 16px;
+    }
+    .scroll-cue,
+    .scroll-cue-sep {
+      display: none;
+    }
+  }
+
+  /* Fixed bottom Studio Object Dock — equal 5-column grid on mobile so Contact never clips */
+  .studio-dock {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 46;
+    display: flex;
+    justify-content: center;
+    padding: 0 10px max(12px, env(safe-area-inset-bottom));
+    pointer-events: none;
+  }
+
+  .dock-shell {
+    position: relative;
+    pointer-events: auto;
+    width: 100%;
+    max-width: 440px;
+    border-radius: 8px;
+    border: 1px solid rgba(238, 237, 233, 0.16);
+    background: rgba(12, 12, 16, 0.92);
+    overflow: hidden;
+  }
+
+  .dock-progress {
+    display: block;
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: 2px;
+    width: 100%;
+    background: var(--color-accent);
+    transform-origin: left center;
+    transform: scaleX(var(--scroll-progress, 0));
+    pointer-events: none;
+  }
+
+  .dock-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .dock-item {
+    display: inline-flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 4px;
+    border-radius: 5px;
+    font: 11px/1 var(--font-mono);
+    letter-spacing: 0.02em;
+    color: var(--color-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .dock-dot {
+    display: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(181, 179, 174, 0.45);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 640px) {
+    .dock-shell {
+      width: auto;
+      max-width: none;
+    }
+
+    .dock-list {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dock-item {
+      width: auto;
+      padding: 0 16px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      gap: 8px;
+    }
+
+    .dock-dot {
+      display: inline-block;
+    }
+  }
+
+  .dock-item:hover {
+    color: var(--color-ink);
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .dock-item[aria-current="true"] {
+    color: var(--color-ink);
+    background: rgba(176, 163, 213, 0.2);
+  }
+
+  .dock-item[aria-current="true"] .dock-dot {
+    background: var(--color-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .room-camera,
+    .hotspot-ring,
+    .hero-scrim,
+    .hotspot-layer,
+    .hero-btn,
+    .dock-item {
+      transition: none !important;
+    }
+
+    .studio-shell[data-focus] .room-camera {
+      transform: none !important;
+    }
+  }
+</style>
+
+<script>
+  import "../../scripts/studio.ts";
+</script>
