@@ -26,12 +26,29 @@ image: "/images/projects/podmark.svg"
 imageAlt: "PodMark logo"
 what: "A podcast tracker and learning journal: find real episodes via iTunes search (or paste a YouTube link), listen, capture timestamped notes and highlights, get an AI summary grounded in what was actually said, and export everything to Obsidian or Notion."
 why: "Podcast notes usually live nowhere, or get typed from memory hours later. PodMark lets you take notes with timestamps while you listen, and its AI summary is based on a transcript of what was actually said, not on a guess from the title. If an episode has no transcript or show notes, the summary cannot be based on what was said, so PodMark falls back to a cautious overview from the title."
-how: "React/Vite frontend with Zustand state, deployed as a single Vercel project (static frontend + /api/* serverless functions, no CORS). Audio is transcribed via Groq Whisper (segment-level timestamps, per-error-code handling for rate limits, quota, and oversized files); the summary step runs through SumoPod's OpenAI-compatible gateway, grounding on the transcript first and show notes second; only when neither exists does it fall back to a hedged general-knowledge overview from the title rather than refusing to answer. Accounts are optional — signed-out users get local-only storage — and the AI summary endpoint requires a verified Supabase session specifically to protect API credits from public abuse."
+how: "React/Vite frontend with Zustand state, deployed as a single Vercel project (static frontend + /api/* serverless functions, no CORS). Audio is transcribed via Groq Whisper (segment-level timestamps, per-error-code handling for rate limits, quota, and oversized files); the summary step runs through SumoPod's OpenAI-compatible gateway, grounding on the transcript first and show notes second; only when neither exists does it fall back to a hedged general-knowledge overview from the title rather than refusing to answer. Accounts are optional: signed-out users get local-only storage, and the AI summary endpoint requires a verified Supabase session specifically to protect API credits from public abuse."
 previews:
   - src: "/images/projects/podmark-home-preview.png"
     alt: "PodMark home screen showing the current episode, listening progress, and daily goal"
   - src: "/images/projects/podmark-summary-preview.png"
     alt: "PodMark AI Summary grounded in the episode's real transcript, with per-bullet add-to-notes"
+featuredCaseStudy: true
+featuredRank: 3
+caseStudy:
+  problem: "Podcast notes end up scattered or typed from memory hours later, while generic AI summaries often hallucinate points from an episode title alone."
+  audience: "Listeners who study from long-form podcasts and export timestamped takeaways into Obsidian or Notion."
+  role: "Sole engineer: designed and shipped the React/Vite app, Vercel serverless API endpoints, Whisper transcription pipeline, credit-protection auth gate, and Markdown export."
+  decisions:
+    - "Deploy frontend and /api/* serverless functions inside a single Vercel project to avoid CORS overhead and keep credentials server-side."
+    - "Keep accounts optional: signed-out visitors store notes locally, while the AI summary endpoint requires a verified Supabase session solely to protect API credits from abuse."
+    - "Add per-bullet 'Add to notes' controls so users curate verified highlights directly from the summary."
+  hardProblem: "Episodes do not always have transcripts, and audio transcription hits rate limits, quota caps, and oversized-file errors."
+  solution: "Used Groq Whisper with segment-level timestamps and explicit error handling per failure mode, then grounded summaries on transcript first, show notes second, and only fell back to a clearly hedged title-based overview when neither source existed."
+  result: "Live deployed web app with iTunes search, YouTube link support, timestamped notes, transcript-grounded summaries, and Obsidian/Notion export. [Active listener metrics pending instrumentation.]"
+  featuredImage: "/images/projects/podmark-summary-preview.png"
+  featuredImageWidth: 1536
+  featuredImageHeight: 820
+  featuredImageAlt: "PodMark AI Summary grounded in an episode transcript with Add to notes actions"
 draft: false
 links:
   live: "https://podmark-ai.vercel.app/"
@@ -39,4 +56,4 @@ links:
 ---
 
 Podcast tracker and learning journal: real episode search, timestamped notes,
-Whisper transcription, and a grounded LLM summary — export to Obsidian or Notion.
+Whisper transcription, and a grounded LLM summary: export to Obsidian or Notion.

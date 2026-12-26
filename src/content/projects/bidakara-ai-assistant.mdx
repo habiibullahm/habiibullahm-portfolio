@@ -35,6 +35,23 @@ previews:
   - type: "image"
     src: "/images/projects/bidakara-ai-assistant-preview.webp"
     alt: "Bidakara AI Assistant welcome screen and suggested questions"
+featuredCaseStudy: true
+featuredRank: 2
+caseStudy:
+  problem: "A clinic chatbot that guesses is worse than no chatbot: a wrong doctor schedule sends someone to a closed clinic, and confident medical advice is unsafe."
+  audience: "Visitors looking up clinic addresses, services, doctors, and practice schedules on Bidakara Medical Center's public website. Independent demo, not affiliated with the clinic."
+  role: "Sole engineer on this independent prototype: built the ingestion pipeline, hybrid retrieval layer, structured schedule tables, safety screening, automated evaluation suite, and deployment."
+  decisions:
+    - "Read doctor names and practice hours from structured tables rather than free-text generation so conditional schedules ('on call', 'by appointment') are never displayed as fixed hours."
+    - "Screen health, emergency, and personal-information queries first, refuse to answer them, and avoid saving those questions."
+    - "Require every general answer to quote and cite the approved official page it came from, or hand off to official channels."
+  hardProblem: "Two official pages disagreed about when to register for BiMedCare+, and in one test run the model silently picked one answer and presented it as fact."
+  solution: "Added a deterministic pre-retrieval rule for known source conflicts. Before searching or calling the model, it checks for the conflict and tells the user the official sources disagree instead of choosing one."
+  result: "On an automated 52-question evaluation set: found the right page on 40/40 questions with known answers, gave the expected answer 36/40 times (declined 3, cited a nearby page 1), refused 5/5 unsafe questions, ~0.4s typical response time, 95% under 2.6s. Automated checks only, not a clinical review."
+  featuredImage: "/images/projects/bidakara-ai-assistant-preview.webp"
+  featuredImageWidth: 1200
+  featuredImageHeight: 794
+  featuredImageAlt: "Bidakara AI Assistant welcome screen with suggested questions and official source badge"
 what: "An independent prototype that answers questions about Bidakara Medical Center from its official public website: clinic addresses, services, doctors, and practice schedules. General answers quote and cite the official page they come from; doctor and schedule answers are read from structured tables. It is not a medical service, a registration system, or an official Bidakara product."
 why: "A clinic assistant that guesses is worse than none: a wrong schedule sends someone to a closed clinic, and a confident answer to a health question is unsafe. The goal was answers people can verify, and a clear hand-off to official channels when the sources don't support an answer."
 how: "The assistant first collects the official pages into a searchable library. When you ask a question, it looks up the most relevant passages and answers by quoting them, with a link to the source. Doctor names and schedules come from a structured table rather than free text."

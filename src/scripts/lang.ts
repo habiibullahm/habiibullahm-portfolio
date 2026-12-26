@@ -1,5 +1,5 @@
 function currentLang(): "id" | "en" {
-  return document.documentElement.dataset.lang === "en" ? "en" : "id";
+  return document.documentElement.dataset.lang === "id" ? "id" : "en";
 }
 
 function syncLang() {
@@ -10,16 +10,16 @@ function syncLang() {
   });
   const title = document.querySelector("title");
   if (title?.dataset.id && title.dataset.en) {
-    title.textContent = lang === "en" ? title.dataset.en : title.dataset.id;
+    title.textContent = lang === "id" ? title.dataset.id : title.dataset.en;
   }
   const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
   if (description?.dataset.id && description.dataset.en) {
-    description.content = lang === "en" ? description.dataset.en : description.dataset.id;
+    description.content = lang === "id" ? description.dataset.id : description.dataset.en;
   }
   document.querySelectorAll<HTMLElement>("[data-label-id][data-label-en]").forEach((element) => {
     const id = element.dataset.labelId;
     const en = element.dataset.labelEn;
-    if (id && en) element.setAttribute("aria-label", lang === "en" ? en : id);
+    if (id && en) element.setAttribute("aria-label", lang === "id" ? id : en);
   });
 }
 
@@ -44,7 +44,7 @@ function initLang() {
   document.addEventListener("click", (event) => {
     const button = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("[data-set-lang]") : null;
     if (!button) return;
-    const next = button.dataset.setLang === "en" ? "en" : "id";
+    const next = button.dataset.setLang === "id" ? "id" : "en";
     if (next === currentLang()) return;
     setLang(next);
   });

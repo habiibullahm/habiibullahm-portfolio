@@ -3,7 +3,7 @@ export const site = {
   initials: "MH",
   eyebrow: "AI & FULL-STACK ENGINEER · JAKARTA, INDONESIA",
   statement: "AI & Full-Stack Engineer",
-  tagline: "I build AI tools and full-stack applications for real-world problems.",
+  tagline: "I build production full-stack applications and grounded AI systems, currently open to AI and full-stack roles.",
   summary:
     "I build production-ready web applications and practical AI systems across frontend, backend, databases, RAG, LLM integrations, automation, and deployment.",
   technologies: "TypeScript · React · Node.js · PostgreSQL · Spring Boot · RAG · LLMs",
@@ -11,26 +11,27 @@ export const site = {
     lead: "Product-minded engineering, from application architecture to applied AI.",
     paragraphs: [
       "I'm Habib, a Jakarta-based engineer with a Business Management degree (GPA 3.61) and a practical, product-minded approach to software. I enjoy working out what a product needs and building the systems behind it.",
-      "At PT. Dans Multi Pro, I develop end-to-end enterprise applications for telecommunications clients, spanning Java and Spring Boot services, PostgreSQL, and React and React Native applications.",
-      "I also build applied AI products: business assistants that ground responses in useful information and a podcast application that summarizes real transcripts. My focus is building useful features with dependable behavior, from frontend and backend through deployment.",
+      "At PT. Dans Multi Pro, I work as a Full-Stack Developer building enterprise applications for telecommunications clients across Java and Spring Boot services, PostgreSQL, and React and React Native apps.",
+      "Outside my day job, I build and run independent products and applied AI systems: grounded assistants that cite official sources, a podcast notebook that summarizes real transcripts, and shared infrastructure under Nibie.",
     ],
   },
   email: "mr.habiibullahm@gmail.com",
-  aiServicesUrl: "https://ai.habiibullahm.my.id/",
+  cvUrl: "/Muhammad_Habiibullah_CV.pdf",
+  workWithMeUrl: "/work-with-me",
   socials: {
     github: "https://github.com/habiibullahm",
     linkedin: "https://www.linkedin.com/in/muhammad-habibullah/",
   },
   seo: {
-    title: "Muhammad Habiibullah — AI & Full-Stack Engineer",
-    titleId: "Muhammad Habiibullah — Insinyur AI & Full-Stack",
+    title: "Muhammad Habiibullah · AI & Full-Stack Engineer",
+    titleId: "Muhammad Habiibullah · Insinyur AI & Full-Stack",
     description:
-      "AI & Full-Stack Engineer building production-ready web applications, RAG systems, AI assistants, automation, and scalable backend systems.",
+      "AI & Full-Stack Engineer building production web applications, RAG systems, AI assistants, automation, and backend systems.",
     descriptionId:
       "Insinyur AI dan full-stack. Membangun aplikasi web, sistem RAG, asisten AI, otomasi, dan backend.",
   },
   contactBlurb:
-    "Currently a Full-Stack Developer at PT. Dans Multi Pro and open to opportunities in AI and full-stack engineering.",
+    "Currently a Full-Stack Engineer at PT. Dans Multi Pro and open to AI and full-stack engineering roles.",
 } as const;
 
 export const nav = [
@@ -73,7 +74,7 @@ export const contributions = [
     title: "Freshdesk Ticket Summary Actions",
     org: "PipedreamHQ (OSS)",
     outcome:
-      "Merged PR #20969 — Freshdesk Ticket Summary actions on Pipedream (11k+ ★ open-source repo).",
+      "Merged PR #20969: Freshdesk Ticket Summary actions on Pipedream (11k+ ★ open-source repo).",
     href: "https://github.com/PipedreamHQ/pipedream/pull/20969",
     repo: "https://github.com/PipedreamHQ/pipedream",
   },
@@ -89,9 +90,9 @@ export const education = [
 
 export const experience = [
   {
-    role: "Full-Stack Developer",
-    company: "PT. Dans Multi Pro — Jakarta",
-    years: "Apr 2024 – Present",
+    role: "Full-Stack Engineer",
+    company: "PT. Dans Multi Pro, Jakarta",
+    years: "Apr 2024 - Present",
     summary: "Building Java and Spring Boot services with React and React Native applications for telecommunications clients.",
     stack: [
       "Java",
@@ -101,7 +102,36 @@ export const experience = [
       "React",
       "React Native",
     ],
-    win: "Secure Spring Boot APIs (JWT/RBAC, PostgreSQL) and React / React Native partner apps for telecom clients — including AI chat actions for core business flows.",
+    win: "Built Spring Boot APIs (JWT/RBAC, PostgreSQL) and React and React Native applications for telecommunications clients, including backend recommendation support for a virtual assistant.",
+  },
+] as const;
+
+export const nibieProducts = [
+  {
+    id: "nibie-ai",
+    name: "Nibie AI",
+    type: "AI workspace · Side product",
+    summary:
+      "A persistent AI chat workspace I built and run independently. Sign in, pick a response mode (Fast, Balanced, or Reasoning), and return to saved conversation history stored with owner-scoped PostgreSQL row-level security.",
+    stack: ["Next.js", "TypeScript", "Supabase Auth", "PostgreSQL", "Drizzle"],
+    image: "/images/projects/nibie-welcome-preview.png",
+    imageWidth: 1024,
+    imageHeight: 583,
+    imageAlt: "Nibie AI welcome screen with suggested prompts and Balanced response mode",
+    caseStudyHref: "/projects/nibie",
+    liveHref: "https://nibie-ai.vercel.app",
+    repoHref: "https://github.com/habiibullahm/nibie-code",
+  },
+  {
+    id: "nibierouter",
+    name: "NibieRouter",
+    type: "Model gateway · Side infrastructure",
+    summary:
+      "An OpenAI-compatible multi-provider model gateway and credit-wallet setup I run as independent side infrastructure for my tools and experiments. Documented in the lab notes alongside its real setup limits.",
+    stack: ["OpenAI-compatible API", "SumoPod", "Credit wallet", "Cloudflare DNS"],
+    caseStudyHref: "/lab/nibierouter-setup",
+    liveHref: null,
+    repoHref: null,
   },
 ] as const;
 
@@ -125,16 +155,3 @@ export function safeSitePath(path: string): string | null {
   }
   return null;
 }
-
-export const lab = [
-  {
-    title: "Hybrid AI Agent & VPS Infrastructure",
-    slug: "hybrid-ai-vps-infrastructure",
-    year: "2026",
-    tags: ["Infrastructure", "AI Ops", "Networking"],
-    summary:
-      "Built a production hybrid setup: Hermes Agent and 9Router run 24/7 on a Tencent Cloud VPS, with Google Antigravity inference routed through an allowlisted reverse SSH tunnel over residential ISP egress to bypass cloud datacenter IP blocks.",
-    outcome:
-      "Zero-added-cost pipeline ? Antigravity models accessible from VPS without residential proxy fees, with automated fallback to free-tier providers when the tunnel is down.",
-  },
-] as const;

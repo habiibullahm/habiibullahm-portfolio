@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import T from "../components/T.astro";
+import { safeExternalUrl, site } from "../data/site";
+
+const emailHref = safeExternalUrl(`mailto:${site.email}`);
+const linkedinHref = safeExternalUrl(site.socials.linkedin);
+const githubHref = safeExternalUrl(site.socials.github);
+
+const areas = [
+  {
+    title: "Grounded AI assistants and RAG",
+    description:
+      "Assistants that answer from verified documents or structured databases, cite their sources, refuse unsupported questions, and fall back to human channels.",
+  },
+  {
+    title: "Full-stack web applications",
+    description:
+      "React, TypeScript, Next.js, Node.js, Java, Spring Boot, and PostgreSQL apps built end to end with authentication, clean APIs, and production deployment.",
+  },
+  {
+    title: "Internal tools and automation",
+    description:
+      "Practical workflow tools, bots, document parsing, and evaluation pipelines that cut manual sorting and repetitive back-office steps.",
+  },
+] as const;
+
+const cadence = [
+  {
+    step: "01",
+    title: "Scope",
+    detail: "We write down the problem, data sources, success checks, and clear boundaries before building.",
+  },
+  {
+    step: "02",
+    title: "Prototype",
+    detail: "A working slice against real data so edge cases, guardrails, and user flows are tested early.",
+  },
+  {
+    step: "03",
+    title: "Ship and hand off",
+    detail: "Production deployment, automated checks, concise documentation, and direct handoff.",
+  },
+] as const;
+---
+
+<BaseLayout
+  title={`Work with me · ${site.name}`}
+  titleId={`Kerja sama · ${site.name}`}
+  description="Selected freelance and consulting work in grounded AI systems, full-stack web apps, and practical automation."
+  descriptionId="Kerja lepas dan konsultasi terbatas untuk sistem AI berpijak sumber, aplikasi web full-stack, dan otomasi praktis."
+>
+  <Header />
+  <main id="main" class="portfolio-section client-page">
+    <div class="section-heading">
+      <span class="section-rule" aria-hidden="true"></span>
+      <p class="section-kicker"><T en="Clients" /></p>
+      <div>
+        <h1 class="section-title"><T en="Work with me" /></h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted">
+          <T en="Alongside my full-time engineering role, I take on selected freelance and consulting work. This page is for teams and founders who want a practical product built directly with the engineer writing the code." />
+        </p>
+      </div>
+    </div>
+
+    <section class="border-t border-line py-12" aria-labelledby="areas-heading">
+      <h2 id="areas-heading" class="font-display text-2xl md:text-3xl"><T en="What I can help build" /></h2>
+      <ul class="mt-8 grid gap-6 md:grid-cols-3">
+        {areas.map((area) => (
+          <li class="border-t border-line pt-5">
+            <h3 class="font-display text-xl text-ink"><T en={area.title} /></h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted"><T en={area.description} /></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="border-t border-line py-12" aria-labelledby="cadence-heading">
+      <h2 id="cadence-heading" class="font-display text-2xl md:text-3xl"><T en="How engagements run" /></h2>
+      <ol class="mt-8 space-y-6">
+        {cadence.map((item) => (
+          <li class="grid gap-2 border-t border-line pt-5 md:grid-cols-[80px_1fr] md:gap-6">
+            <span class="font-mono text-xs text-accent">{item.step}</span>
+            <div>
+              <h3 class="font-display text-xl text-ink"><T en={item.title} /></h3>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted"><T en={item.detail} /></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="border-t border-line pt-12" aria-labelledby="inquiry-heading">
+      <h2 id="inquiry-heading" class="font-display text-2xl md:text-3xl"><T en="Start a conversation" /></h2>
+      <p class="mt-4 max-w-2xl text-muted">
+        <T en="Send a short note with the problem, timeline, and whether you already have data or an existing codebase. Availability depends on my full-time schedule." />
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        {emailHref && (
+          <a href={emailHref} class="motion-cta primary">
+            <T en="Email me" />
+          </a>
+        )}
+        {linkedinHref && (
+          <a href={linkedinHref} target="_blank" rel="noopener noreferrer" class="motion-cta">
+            LinkedIn
+          </a>
+        )}
+        {githubHref && (
+          <a href={githubHref} target="_blank" rel="noopener noreferrer" class="motion-cta">
+            GitHub
+          </a>
+        )}
+      </div>
+      <div class="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-6 text-sm">
+        <a href="/projects" class="text-link text-muted"><T en="See all projects" /></a>
+        <a href="/resume" class="text-link text-muted"><T en="View resume" /></a>
+        <a href="/" class="text-link text-muted"><T en="Back to studio" /></a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .client-page {
+    padding-top: 132px;
+    padding-bottom: 112px;
+  }
+
+  @media (min-width: 768px) {
+    .client-page {
+      padding-top: 164px;
+    }
+  }
+</style>

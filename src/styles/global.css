@@ -8,9 +8,9 @@
   --font-body: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --color-mist: #080808;
-  --color-surface: #111111;
+  --color-surface: #111114;
   --color-ink: #eeede9;
-  --color-muted: #aaa9a6;
+  --color-muted: #b5b3ae;
   --color-line: #292929;
   --color-accent: #b0a3d5;
   --color-accent-soft: #1c1824;
@@ -21,13 +21,14 @@
   html[data-lang="id"] [data-lang="en"],
   html[data-lang="en"] [data-lang="id"] { display: none; }
   .lang-switch { display: inline-flex; border: 1px solid var(--color-line); border-radius: 2px; }
-  .lang-switch button { min-height: 36px; min-width: 44px; padding: 0 10px; border: 0; background: none; color: var(--color-muted); font: 12px var(--font-mono); letter-spacing: .08em; }
+  .lang-switch button { min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; background: none; color: var(--color-muted); font: 12px var(--font-mono); letter-spacing: .08em; transition: color 180ms ease, background-color 180ms ease; }
   html[data-lang="id"] .lang-switch button[data-set-lang="id"],
   html[data-lang="en"] .lang-switch button[data-set-lang="en"] { color: var(--color-ink); background: var(--color-surface); }
   body { @apply bg-mist text-ink font-body antialiased; line-height: 1.65; }
   h1, h2, h3 { @apply font-display font-medium; letter-spacing: -0.045em; }
-  button:not(:disabled) { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; }
+  a[href], button:not(:disabled), summary, select, label[for], [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
   ::selection { background: var(--color-accent); color: var(--color-mist); }
 }
 

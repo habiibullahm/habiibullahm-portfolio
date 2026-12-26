@@ -7,14 +7,16 @@ import { education, experience, focusAreas, site } from "../data/site";
 const email = `mailto:${site.email}`;
 ---
 
-<BaseLayout title={`${site.name} — AI & Full-Stack Engineer | Resume`} titleId={`${site.name} — Insinyur AI & Full-Stack | Riwayat`}>
+<BaseLayout title={`${site.name} · AI & Full-Stack Engineer | Resume`} titleId={`${site.name} · Insinyur AI & Full-Stack | Riwayat`}>
   <header class="border-b border-line">
-    <nav aria-label="Resume navigation" class="mx-auto flex max-w-4xl items-center justify-between gap-4 px-5 py-4">
+    <nav aria-label="Resume navigation" class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-5 py-4">
       <a href="/#home" class="font-display text-sm font-semibold text-ink no-underline hover:text-accent">{site.name}</a>
-      <div class="flex items-center gap-4 font-display text-sm">
+      <div class="flex flex-wrap items-center gap-3 font-display text-sm">
         <LangSwitch />
-        <a href="/#projects" class="text-muted no-underline hover:text-ink"><T en="Portfolio" /></a>
-        <button id="print-resume" type="button" class="min-h-10 rounded-md border border-line px-3 text-ink hover:border-accent"><T en="Print / Save PDF" /></button>
+        <a href="/plain" class="inline-flex min-h-11 items-center text-muted no-underline hover:text-ink"><T en="Plain view" /></a>
+        <a href="/#projects" class="inline-flex min-h-11 items-center text-muted no-underline hover:text-ink"><T en="Portfolio" /></a>
+        <a href={site.cvUrl} download="Muhammad_Habiibullah_CV.pdf" class="inline-flex min-h-11 items-center rounded-sm border border-line px-3 text-ink no-underline hover:border-accent hover:text-accent"><T en="Download PDF" /></a>
+        <button id="print-resume" type="button" class="inline-flex min-h-11 items-center rounded-sm border border-line px-3 text-ink hover:border-accent"><T en="Print / Save PDF" /></button>
       </div>
     </nav>
   </header>
@@ -46,15 +48,19 @@ const email = `mailto:${site.email}`;
     </section>
 
     <section class="mt-8 border-t border-line pt-6" aria-labelledby="resume-projects">
-      <h2 id="resume-projects" class="font-display text-xl font-semibold"><T en="Selected AI projects" /></h2>
-      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+      <h2 id="resume-projects" class="font-display text-xl font-semibold"><T en="Selected projects" /></h2>
+      <ul class="mt-4 grid gap-4 sm:grid-cols-3">
         <li>
-          <h3 class="font-display font-semibold">Bidakara AI Assistant</h3>
+          <h3 class="font-display font-semibold">Nibie</h3>
+          <p class="mt-1 text-sm leading-relaxed text-muted"><T en="Persistent AI chat workspace with saved history, response modes, and row-level security." /></p>
+        </li>
+        <li>
+          <h3 class="font-display font-semibold">Bidakara AI Assistant <span class="font-mono text-[10px] font-normal uppercase text-accent">(<T en="Independent demo" />)</span></h3>
           <p class="mt-1 text-sm leading-relaxed text-muted"><T en="Grounded business-information answers, source-aware responses, guardrails, and fallback behavior." /></p>
         </li>
         <li>
-          <h3 class="font-display font-semibold">AGRES AI Sales Assistant</h3>
-          <p class="mt-1 text-sm leading-relaxed text-muted"><T en="Conversational product discovery, budget-aware recommendations, lead qualification, and next best action." /></p>
+          <h3 class="font-display font-semibold">PodMark</h3>
+          <p class="mt-1 text-sm leading-relaxed text-muted"><T en="Podcast notebook with Whisper transcription, grounded summaries, and Obsidian or Notion export." /></p>
         </li>
       </ul>
     </section>
