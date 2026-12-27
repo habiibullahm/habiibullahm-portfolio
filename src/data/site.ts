@@ -24,11 +24,11 @@ export const site = {
   },
   seo: {
     title: "Muhammad Habiibullah · AI & Full-Stack Engineer",
-    titleId: "Muhammad Habiibullah · Insinyur AI & Full-Stack",
+    titleId: "Muhammad Habiibullah · AI & Full-Stack Engineer",
     description:
       "AI & Full-Stack Engineer building production web applications, RAG systems, AI assistants, automation, and backend systems.",
     descriptionId:
-      "Insinyur AI dan full-stack. Membangun aplikasi web, sistem RAG, asisten AI, otomasi, dan backend.",
+      "AI & Full-Stack Engineer. Membangun aplikasi web, sistem RAG, asisten AI, otomasi, dan backend.",
   },
   contactBlurb:
     "Currently a Full-Stack Engineer at PT. Dans Multi Pro and open to AI and full-stack engineering roles.",

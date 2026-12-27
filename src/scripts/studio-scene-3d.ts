@@ -84,6 +84,9 @@ function getPresetFor(id: StudioChapterId, width: number, height: number): Camer
   const isPortrait = height > width;
   if (!isPortrait) return DESKTOP_PRESETS[id];
   if (id !== "idle") return PORTRAIT_PRESETS[id];
+  if (width >= 700) {
+    return { pos: [-0.05, 3.05, 9.5], target: [-0.05, 2.22, -0.05], fov: 47 };
+  }
   const aspect = width / Math.max(height, 1);
   const clamped = Math.min(Math.max((aspect - 0.45) / 0.25, 0), 1);
   return {
@@ -116,6 +119,14 @@ const HOTSPOT_ANCHORS: Record<StudioObjectId, Vector3> = {
   nibie: new Vector3(1.78, 0.62, -0.25),
   lab: new Vector3(1.88, 0.04, 0.94),
   contact: new Vector3(0.25, 0.02, 0.95),
+};
+
+const PORTRAIT_HOTSPOT_ANCHORS: Record<StudioObjectId, Vector3> = {
+  work: new Vector3(-0.1, 1.08, -0.55),
+  about: new Vector3(-1.58, 0.02, 0.92),
+  nibie: new Vector3(1.78, 1.22, -0.25),
+  lab: new Vector3(1.9, 0.04, 0.96),
+  contact: new Vector3(0.52, 0.02, 0.96),
 };
 
 const OBJECT_IDS: StudioObjectId[] = ["work", "about", "nibie", "lab", "contact"];
@@ -796,9 +807,10 @@ export function mountStudioScene(options: StudioSceneOptions): StudioSceneHandle
   };
 
   const emitHotspots = () => {
+    const anchors = container.clientHeight > container.clientWidth ? PORTRAIT_HOTSPOT_ANCHORS : HOTSPOT_ANCHORS;
     const coords = {} as Record<StudioObjectId, HotspotProjection>;
     for (const id of OBJECT_IDS) {
-      projVec.copy(HOTSPOT_ANCHORS[id]).project(camera);
+      projVec.copy(anchors[id]).project(camera);
       const visible = projVec.z >= -1 && projVec.z <= 1 && projVec.x >= -1.05 && projVec.x <= 1.05 && projVec.y >= -1.05 && projVec.y <= 1.05;
       coords[id] = {
         x: (projVec.x * 0.5 + 0.5) * 100,

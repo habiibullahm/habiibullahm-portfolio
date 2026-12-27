@@ -309,6 +309,7 @@ const id = new Map<string, string>([
   ["Scroll to explore", "Gulir untuk menjelajah"],
   ["Top", "Atas"],
   ["Next", "Berikutnya"],
+  ["AI & FULL-STACK ENGINEER · JAKARTA, INDONESIA", "REKAYASA AI & FULL-STACK · JAKARTA, INDONESIA"],
 ]);
 
 export function indo(en: string): string {

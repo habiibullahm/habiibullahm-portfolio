@@ -94,7 +94,7 @@ const githubHref = safeExternalUrl(site.socials.github);
             <T en="View all projects" /> ({allProjects.length})
           </a>
           <a href="#about" class="panel-link" data-studio-trigger="about">
-            <T en="Next" />: <T en="About" /> ↓
+            <span><T en="Next" />: <T en="About" /></span><span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
@@ -170,7 +170,7 @@ const githubHref = safeExternalUrl(site.socials.github);
           </a>
           <a href="/resume" class="panel-link"><T en="View HTML resume" /></a>
           <a href="#nibie" class="panel-link" data-studio-trigger="nibie">
-            <T en="Next" />: Nibie ↓
+            <span><T en="Next" />: Nibie</span><span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
@@ -237,7 +237,7 @@ const githubHref = safeExternalUrl(site.socials.github);
 
         <div class="panel-foot">
           <a href="#lab" class="panel-link primary" data-studio-trigger="lab">
-            <T en="Next" />: Lab ↓
+            <span><T en="Next" />: Lab</span><span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
@@ -288,7 +288,7 @@ const githubHref = safeExternalUrl(site.socials.github);
             <T en="View all lab notes" /> ({labEntries.length})
           </a>
           <a href="#contact" class="panel-link" data-studio-trigger="contact">
-            <T en="Next" />: <T en="Contact" /> ↓
+            <span><T en="Next" />: <T en="Contact" /></span><span aria-hidden="true">↓</span>
           </a>
         </div>
       </div>
@@ -327,7 +327,7 @@ const githubHref = safeExternalUrl(site.socials.github);
           </li>
           <li>
             <span class="panel-tag">LINKEDIN</span>
-            {linkedinHref && <a href={linkedinHref} target="_blank" rel="noopener noreferrer" class="panel-link">linkedin.com/in/muhammad-habibullah</a>}
+            {linkedinHref && <a href={linkedinHref} target="_blank" rel="noopener noreferrer" class="panel-link">in/muhammad-habibullah</a>}
           </li>
           <li>
             <span class="panel-tag">GITHUB</span>
@@ -351,7 +351,7 @@ const githubHref = safeExternalUrl(site.socials.github);
 
         <div class="panel-foot">
           <a href="#home" class="panel-action-btn" data-studio-reset>
-            <T en="Back to top" /> ↑
+            <T en="Back to top" /><span aria-hidden="true">↑</span>
           </a>
           <a href="/plain" class="panel-link"><T en="Plain view" /></a>
         </div>
@@ -368,13 +368,13 @@ const githubHref = safeExternalUrl(site.socials.github);
 
   .studio-chapter {
     position: relative;
-    scroll-margin-top: 56px;
+    scroll-margin-top: 72px;
     padding: 32dvh 14px 36px;
     pointer-events: none;
   }
 
   .studio-chapter.is-last {
-    padding-bottom: 108px;
+    padding-bottom: 18px;
   }
 
   @media (max-height: 700px) and (max-width: 1023px) {
@@ -389,11 +389,12 @@ const githubHref = safeExternalUrl(site.socials.github);
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      padding: 88px 40px 104px;
+      padding: 96px 40px 104px;
     }
 
     .studio-chapter.is-last {
-      padding-bottom: 112px;
+      min-height: auto;
+      padding-bottom: 18px;
     }
   }
 
@@ -407,7 +408,7 @@ const githubHref = safeExternalUrl(site.socials.github);
   .studio-panel {
     pointer-events: auto;
     width: 100%;
-    background: rgba(12, 12, 16, 0.94);
+    background: rgba(11, 11, 14, 0.96);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(238, 237, 233, 0.16);
@@ -419,7 +420,6 @@ const githubHref = safeExternalUrl(site.socials.github);
   @media (min-width: 1024px) {
     .studio-panel {
       width: min(610px, 48vw);
-      background: rgba(14, 14, 18, 0.88);
     }
   }
 
@@ -430,6 +430,10 @@ const githubHref = safeExternalUrl(site.socials.github);
     gap: 16px;
     padding: 20px 22px 16px;
     border-bottom: 1px solid rgba(238, 237, 233, 0.12);
+  }
+
+  #contact .panel-head {
+    padding: 18px 22px 14px;
   }
 
   .panel-kicker {
@@ -448,8 +452,10 @@ const githubHref = safeExternalUrl(site.socials.github);
 
   .panel-nav-link {
     display: inline-flex;
+    min-width: 44px;
     min-height: 44px;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     padding: 0 12px;
     border: 1px solid rgba(238, 237, 233, 0.18);
@@ -477,6 +483,11 @@ const githubHref = safeExternalUrl(site.socials.github);
     font-size: 15px;
     line-height: 1.65;
     color: var(--color-muted);
+  }
+
+  #contact .panel-body {
+    padding: 18px 22px 20px;
+    gap: 18px;
   }
 
   .panel-intro {
@@ -551,6 +562,9 @@ const githubHref = safeExternalUrl(site.socials.github);
   }
 
   .case-title a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
     color: inherit;
     text-decoration: none;
   }
@@ -584,8 +598,10 @@ const githubHref = safeExternalUrl(site.socials.github);
 
   .panel-link {
     display: inline-flex;
+    min-width: 44px;
     min-height: 44px;
     align-items: center;
+    gap: 6px;
     font-size: 14px;
     color: var(--color-muted);
     text-decoration: underline;
@@ -622,6 +638,7 @@ const githubHref = safeExternalUrl(site.socials.github);
     min-height: 44px;
     align-items: center;
     justify-content: center;
+    gap: 6px;
     padding: 0 18px;
     border-radius: 4px;
     background: var(--color-ink);
@@ -708,7 +725,7 @@ const githubHref = safeExternalUrl(site.socials.github);
     align-items: center;
     justify-content: space-between;
     gap: 6px 16px;
-    padding: 8px 0;
+    padding: 1px 0;
     border-bottom: 1px solid rgba(238, 237, 233, 0.08);
     overflow-wrap: anywhere;
   }

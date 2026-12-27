@@ -96,7 +96,10 @@ const galleryPreviews = caseStudyFeaturedImage
 <BaseLayout title={pageTitle} description={data.outcome}>
   <header class="sticky top-0 z-40 border-b border-line bg-mist">
     <div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-5 md:px-6">
-      <a href="/#home" class="font-display text-sm font-semibold text-ink no-underline hover:text-accent">{site.name}</a>
+      <a href="/#home" aria-label={`${site.name} home`} class="inline-flex min-h-11 min-w-11 items-center whitespace-nowrap font-display text-sm font-semibold text-ink no-underline hover:text-accent">
+        <span class="hidden min-[420px]:inline">{site.name}</span>
+        <span class="min-[420px]:hidden">{site.initials}</span>
+      </a>
       <div class="flex items-center gap-3">
         <LangSwitch />
         <a href={backHref} class="inline-flex min-h-11 items-center text-sm text-muted no-underline hover:text-accent"><T en="← Projects" /></a>
@@ -137,9 +140,9 @@ const galleryPreviews = caseStudyFeaturedImage
                 href={live}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center text-accent no-underline hover:underline"
+                class="inline-flex min-h-11 min-w-11 items-center gap-1.5 text-accent no-underline hover:underline"
               >
-                <T en="Live demo" /> ↗
+                <T en="Live demo" /><span aria-hidden="true">↗</span>
               </a>
             )
           }
@@ -149,9 +152,9 @@ const galleryPreviews = caseStudyFeaturedImage
                 href={repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center text-accent no-underline hover:underline"
+                class="inline-flex min-h-11 min-w-11 items-center gap-1.5 text-accent no-underline hover:underline"
               >
-                <T en="Code" /> ↗
+                <T en="Code" /><span aria-hidden="true">↗</span>
               </a>
             )
           }
@@ -163,10 +166,12 @@ const galleryPreviews = caseStudyFeaturedImage
       <section class="mt-12">
         <button
           type="button"
-          class="group block w-full cursor-zoom-in border-0 bg-transparent p-0 text-left"
+          class="group block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
           data-preview-open
           data-preview-src={caseStudyFeaturedImage}
           data-preview-alt={caseStudy.featuredImageAlt}
+          data-preview-width={caseStudy.featuredImageWidth}
+          data-preview-height={caseStudy.featuredImageHeight}
           aria-label={`Enlarge screenshot: ${caseStudy.featuredImageAlt}`}
         >
           <img
@@ -323,10 +328,12 @@ const galleryPreviews = caseStudyFeaturedImage
               <li>
                 <button
                   type="button"
-                  class="group block w-full cursor-zoom-in border-0 bg-transparent p-0 text-left"
+                  class="group block w-full cursor-pointer border-0 bg-transparent p-0 text-left"
                   data-preview-open
                   data-preview-src={item.src}
                   data-preview-alt={item.alt}
+                  data-preview-width={data.section === "ai" ? 1200 : 540}
+                  data-preview-height={data.section === "ai" ? 794 : 810}
                   aria-label={`Enlarge preview: ${item.alt}`}
                 >
                   <img
@@ -370,8 +377,9 @@ const galleryPreviews = caseStudyFeaturedImage
           >
             <img
               id="preview-lightbox-img"
-              src=""
               alt=""
+              width="1200"
+              height="800"
               class="max-h-[85vh] w-auto max-w-full rounded-md object-contain"
             />
           </div>
@@ -451,6 +459,12 @@ const galleryPreviews = caseStudyFeaturedImage
             const src = btn.dataset.previewSrc;
             const alt = btn.dataset.previewAlt ?? "";
             if (!src || !src.startsWith("/") || src.startsWith("//")) return;
+            const w = Number(btn.dataset.previewWidth);
+            const h = Number(btn.dataset.previewHeight);
+            if (w > 0 && h > 0) {
+              img.width = w;
+              img.height = h;
+            }
             img.src = src;
             img.alt = alt;
             dialog.showModal();
@@ -487,7 +501,7 @@ const galleryPreviews = caseStudyFeaturedImage
     >
       <a
         href="/#home"
-        class="font-display text-sm text-muted no-underline hover:text-ink"
+        class="inline-flex min-h-11 min-w-11 items-center font-display text-sm text-muted no-underline hover:text-ink"
       >
         {site.name}
       </a>

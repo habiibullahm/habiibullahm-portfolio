@@ -4,6 +4,8 @@ import T from "../T.astro";
 import StudioPanels from "./StudioPanels.astro";
 import { site } from "../../data/site";
 
+const year = new Date().getFullYear();
+
 const studioObjects = [
   { id: "work", label: "Work", labelId: "Karya", hint: "Main screen", hintId: "Layar utama", href: "#projects" },
   { id: "about", label: "About", labelId: "Tentang", hint: "Notebook", hintId: "Buku catatan", href: "#about" },
@@ -46,7 +48,7 @@ const studioObjects = [
   <div class="room-layer">
     <div class="room-camera" data-room-camera>
       <picture class="room-picture">
-        <source media="(max-width: 767px)" srcset="/images/studio/night-studio-mobile.svg" width="390" height="844" />
+        <source media="(max-width: 767px), (max-width: 1023px) and (orientation: portrait)" srcset="/images/studio/night-studio-mobile.svg" width="390" height="844" />
         <img
           src="/images/studio/night-studio-desktop.svg"
           alt="Dim night studio desk lit by a warm lamp with a main monitor, open notebook, Wijayakusuma flower, compact server rack, phone, and envelope"
@@ -89,8 +91,7 @@ const studioObjects = [
       <div class="studio-hero" data-studio-hero>
         <p class="hero-kicker">{site.name} · Jakarta, Indonesia</p>
         <h1 id="hero-heading" class="hero-title">
-          <span data-lang="en">AI &amp; Full-Stack<br />Engineer<span class="text-accent">.</span></span>
-          <span data-lang="id">Insinyur AI &amp;<br />Full-Stack<span class="text-accent">.</span></span>
+          AI &amp; Full-Stack<br />Engineer<span class="text-accent">.</span>
         </h1>
         <p class="hero-tagline">
           <T en={site.tagline} />
@@ -117,6 +118,13 @@ const studioObjects = [
 
     <StudioPanels />
   </main>
+
+  <footer class="studio-footer">
+    <div class="studio-footer-inner">
+      <p>{site.initials} · {site.name}</p>
+      <p>© {year}</p>
+    </div>
+  </footer>
 
   <!-- Fixed bottom Studio Object Dock with scroll progress hairline -->
   <nav class="studio-dock" aria-label="Studio objects" data-label-en="Studio objects" data-label-id="Objek studio">
@@ -146,10 +154,8 @@ const studioObjects = [
     position: fixed;
     inset: 0 0 auto 0;
     z-index: 42;
-    background: rgba(8, 8, 10, 0.8);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(238, 237, 233, 0.1);
+    background: #08080a;
+    border-bottom: 1px solid rgba(238, 237, 233, 0.12);
   }
 
   .studio-header-inner {
@@ -172,6 +178,7 @@ const studioObjects = [
 
   .studio-brand {
     display: inline-flex;
+    min-width: 44px;
     min-height: 44px;
     align-items: center;
     font-family: var(--font-display);
@@ -213,8 +220,10 @@ const studioObjects = [
 
   .scene-toggle {
     display: inline-flex;
+    min-width: 44px;
     min-height: 44px;
     align-items: center;
+    justify-content: center;
     padding: 0 10px;
     border: 1px solid rgba(238, 237, 233, 0.22);
     border-radius: 3px;
@@ -237,8 +246,10 @@ const studioObjects = [
 
   .header-link {
     display: inline-flex;
+    min-width: 44px;
     min-height: 44px;
     align-items: center;
+    justify-content: center;
     padding: 0 8px;
     font-size: 13px;
     color: var(--color-muted);
@@ -282,7 +293,11 @@ const studioObjects = [
     width: 100%;
     height: 100%;
     transform-origin: center center;
-    transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease;
+  }
+
+  .studio-shell[data-scrolled="true"] .room-camera {
+    opacity: 0.78;
   }
 
   .room-picture,
@@ -318,7 +333,7 @@ const studioObjects = [
     transform: none !important;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
     .room-image {
       object-position: right center;
     }
@@ -356,7 +371,7 @@ const studioObjects = [
     );
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
     .hero-scrim {
       background: linear-gradient(
         to right,
@@ -454,7 +469,7 @@ const studioObjects = [
   .hotspot-contact { left: 52.8%; top: 81%; }
   .hotspot-lab { left: 83.1%; top: 82%; }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
     .hotspot-work { left: 64.9%; top: 53%; }
     .hotspot-about { left: 47.6%; top: 77%; }
     .hotspot-nibie { left: 87.2%; top: 55%; }
@@ -462,7 +477,7 @@ const studioObjects = [
     .hotspot-contact { left: 68.4%; top: 78%; }
   }
 
-  /* Scrollable foreground flow — empty gaps pass pointer events straight through to 3D canvas */
+  /* Scrollable foreground flow - empty gaps pass pointer events straight through to 3D canvas */
   .studio-flow {
     position: relative;
     z-index: 10;
@@ -477,7 +492,13 @@ const studioObjects = [
     padding: 64px 20px 88px;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) {
+    .studio-hero-section {
+      padding: 84px 36px 96px;
+    }
+  }
+
+  @media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
     .studio-hero-section {
       justify-content: center;
       padding: 88px 40px 104px;
@@ -520,7 +541,7 @@ const studioObjects = [
     gap: 10px;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
     .hero-title { margin-top: 14px; }
     .hero-tagline { margin-top: 16px; line-height: 1.6; }
     .hero-actions { margin-top: 24px; }
@@ -569,7 +590,7 @@ const studioObjects = [
     font-size: 13px;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px), (min-width: 768px) and (orientation: landscape) {
     .hero-sublinks {
       margin-top: 12px;
     }
@@ -577,9 +598,10 @@ const studioObjects = [
 
   .sub-link {
     display: inline-flex;
-    min-height: 40px;
+    min-width: 44px;
+    min-height: 44px;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     color: var(--color-muted);
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -598,6 +620,15 @@ const studioObjects = [
     font-size: 11px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+  }
+
+  @media (max-width: 639px) {
+    .scroll-cue-sep {
+      display: none;
+    }
+    .scroll-cue {
+      flex-basis: 100%;
+    }
   }
 
   .sub-sep {
@@ -630,7 +661,41 @@ const studioObjects = [
     }
   }
 
-  /* Fixed bottom Studio Object Dock — equal 5-column grid on mobile so Contact never clips */
+  .studio-footer {
+    position: relative;
+    z-index: 10;
+    pointer-events: none;
+    padding: 0 14px 86px;
+  }
+
+  .studio-footer-inner {
+    pointer-events: auto;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid rgba(238, 237, 233, 0.12);
+    background: rgba(11, 11, 14, 0.96);
+    font: 11px/1.4 var(--font-mono);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .studio-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 40px 88px;
+    }
+
+    .studio-footer-inner {
+      width: min(610px, 48vw);
+    }
+  }
+
+  /* Fixed bottom Studio Object Dock - equal 5-column grid on mobile so Contact never clips */
   .studio-dock {
     position: fixed;
     inset: auto 0 0 0;
@@ -648,7 +713,8 @@ const studioObjects = [
     max-width: 440px;
     border-radius: 8px;
     border: 1px solid rgba(238, 237, 233, 0.16);
-    background: rgba(12, 12, 16, 0.92);
+    background: #0b0b0e;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.78);
     overflow: hidden;
   }
 
