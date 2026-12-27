@@ -33,6 +33,7 @@ const objectToAnchor: Record<StudioObjectId, string> = {
 
 let abort: AbortController | null = null;
 let sceneHandle: StudioSceneHandle | null = null;
+let cachedSceneModule: typeof import("./studio-scene-3d") | null = null;
 let lazyTimer = 0;
 let rafId = 0;
 
@@ -107,6 +108,8 @@ function initStudio() {
   }));
 
   let lastActive: StudioChapterId = "idle";
+  let desiredMode: "3d" | "still" = "still";
+  let mountGen = 0;
 
   const syncToggleUi = (is3d: boolean) => {
     if (!toggleBtn) return;
@@ -197,6 +200,12 @@ function initStudio() {
   };
 
   const fallbackToStill = () => {
+    desiredMode = "still";
+    mountGen++;
+    if (lazyTimer) {
+      window.clearTimeout(lazyTimer);
+      lazyTimer = 0;
+    }
     stage.dataset.sceneMode = "still";
     sceneHandle?.dispose();
     sceneHandle = null;
@@ -204,13 +213,11 @@ function initStudio() {
     syncToggleUi(false);
   };
 
-  const mount3D = async () => {
-    if (!canvasHost || signal.aborted || sceneHandle) return;
+  const attachScene = (mod: typeof import("./studio-scene-3d"), gen: number) => {
+    if (signal.aborted || gen !== mountGen || desiredMode !== "3d" || sceneHandle) return;
     try {
-      const { mountStudioScene } = await import("./studio-scene-3d");
-      if (signal.aborted) return;
-      const handle = mountStudioScene({
-        container: canvasHost,
+      const handle = mod.mountStudioScene({
+        container: canvasHost!,
         onSelect(id) {
           scrollToObject(id);
         },
@@ -229,11 +236,13 @@ function initStudio() {
           });
         },
         onContextLost() {
-          fallbackToStill();
+          if (gen === mountGen && desiredMode === "3d" && !signal.aborted) {
+            fallbackToStill();
+          }
         },
       });
       if (!handle) {
-        fallbackToStill();
+        if (gen === mountGen && desiredMode === "3d") fallbackToStill();
         return;
       }
       sceneHandle = handle;
@@ -242,7 +251,34 @@ function initStudio() {
       syncToggleUi(true);
       updateScrollState();
     } catch {
-      fallbackToStill();
+      if (gen === mountGen && desiredMode === "3d") fallbackToStill();
+    }
+  };
+
+  const mount3D = async () => {
+    if (!canvasHost || signal.aborted) return;
+    desiredMode = "3d";
+    if (lazyTimer) {
+      window.clearTimeout(lazyTimer);
+      lazyTimer = 0;
+    }
+    if (sceneHandle) {
+      stage.dataset.sceneMode = "3d";
+      syncToggleUi(true);
+      return;
+    }
+    const gen = ++mountGen;
+    if (cachedSceneModule) {
+      attachScene(cachedSceneModule, gen);
+      return;
+    }
+    try {
+      const mod = await import("./studio-scene-3d");
+      cachedSceneModule = mod;
+      if (signal.aborted || gen !== mountGen || desiredMode !== "3d" || sceneHandle) return;
+      attachScene(mod, gen);
+    } catch {
+      if (gen === mountGen && desiredMode === "3d") fallbackToStill();
     }
   };
 
@@ -279,7 +315,7 @@ function initStudio() {
   toggleBtn?.addEventListener(
     "click",
     () => {
-      const nextIs3d = stage.dataset.sceneMode !== "3d";
+      const nextIs3d = desiredMode !== "3d";
       try {
         localStorage.setItem("studio-mode", nextIs3d ? "3d" : "still");
       } catch {

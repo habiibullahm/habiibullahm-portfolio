@@ -12,12 +12,18 @@
 <style>
   .about-portrait {
     position: relative;
-    width: min(200px, 100%);
+    width: min(136px, 100%);
     aspect-ratio: 1;
     border-radius: 6px;
     overflow: hidden;
     border: 1px solid var(--color-line);
     background: radial-gradient(circle at 50% 65%, rgba(176, 163, 213, 0.14), #0e0e11 72%);
+  }
+
+  @media (min-width: 560px) {
+    .about-portrait {
+      width: min(168px, 100%);
+    }
   }
 
   .about-portrait img {

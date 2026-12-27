@@ -38,7 +38,7 @@
   .section-kicker { font: 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--color-muted); }
   .section-title { font-size: clamp(2rem, 4.4vw, 4rem); line-height: 1.12; }
   .section-rule { display: block; height: 1px; background: var(--color-line); transform-origin: left; }
-  .text-link { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; transition: color 250ms ease; }
+  .text-link { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; gap: 10px; transition: color 250ms ease; }
   .text-link:hover { color: var(--color-accent); }
   .motion-cta { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 14px; padding: 12px 22px; border: 1px solid var(--color-line); border-radius: 2px; font-size: 14px; transition: transform 180ms ease, background-color 250ms ease, border-color 250ms ease; }
   .motion-cta.primary { color: var(--color-mist); background: var(--color-ink); border-color: var(--color-ink); }

@@ -24,7 +24,7 @@ const backHref = "/#lab";
 <BaseLayout title={pageTitle} titleId={`${indo(data.title)} · Lab · ${site.name}`} description={data.summary} descriptionId={indo(data.summary)}>
   <header class="sticky top-0 z-40 border-b border-line bg-mist">
     <div class="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-3 px-5 md:px-6">
-      <a href="/#home" class="font-display text-sm font-semibold text-ink no-underline hover:text-accent">
+      <a href="/#home" class="inline-flex min-h-11 min-w-11 items-center font-display text-sm font-semibold text-ink no-underline hover:text-accent">
         {site.name}
       </a>
       <div class="flex items-center gap-3">
@@ -142,7 +142,7 @@ const backHref = "/#lab";
 
   <footer class="border-t border-line">
     <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-8 md:px-6">
-      <a href="/#home" class="font-display text-sm text-muted no-underline hover:text-ink">
+      <a href="/#home" class="inline-flex min-h-11 min-w-11 items-center font-display text-sm text-muted no-underline hover:text-ink">
         {site.name}
       </a>
       <a href={backHref} class="inline-flex min-h-11 items-center text-sm text-accent no-underline hover:underline">
